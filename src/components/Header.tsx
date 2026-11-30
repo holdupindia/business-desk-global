@@ -62,7 +62,7 @@ export default function Header({ categories, regions }: HeaderProps) {
   return (
     <header
       className={`w-full bg-white border-b border-neutral-200 sticky top-0 z-40 shadow-2xs backdrop-blur-md bg-white/95 transition-transform duration-300 ease-in-out ${
-        visible ? 'translate-y-0' : 'translate-y-0 md:-translate-y-full'
+        visible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
