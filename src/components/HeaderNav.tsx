@@ -36,46 +36,48 @@ export default function HeaderNav({
   ];
 
   return (
-    <div className="w-full border-b border-neutral-100">
-      {/* Desktop Horizontal Navigation */}
-      <div className="hidden md:flex items-center space-x-6 lg:space-x-8 overflow-x-auto no-scrollbar py-3 text-[14px]">
-        {defaultNavOrder.map((item) => {
-          const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={`font-semibold pb-1.5 transition whitespace-nowrap ${
-                isActive
-                  ? 'text-[#70007A] border-b-2 border-[#70007A]'
-                  : 'text-neutral-700 hover:text-[#70007A]'
-              }`}
-            >
-              {item.name}
-            </Link>
-          );
-        })}
-      </div>
+    <nav className="w-full bg-[#70007A] text-white shadow-sm border-t border-purple-800/40">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+        {/* Desktop Horizontal Navigation */}
+        <div className="hidden md:flex items-center space-x-1 lg:space-x-2 overflow-x-auto no-scrollbar py-1.5 text-[13.5px] font-medium tracking-wide">
+          {defaultNavOrder.map((item) => {
+            const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`px-3.5 py-1.5 rounded transition-all duration-150 whitespace-nowrap ${
+                  isActive
+                    ? 'bg-white/20 text-white font-bold shadow-xs'
+                    : 'text-purple-100/90 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </div>
 
-      {/* Mobile Horizontal Scrollable Categories */}
-      <div className="md:hidden flex items-center space-x-5 overflow-x-auto no-scrollbar py-2.5 text-[14px]">
-        {defaultNavOrder.map((item) => {
-          const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={`font-bold pb-1 transition whitespace-nowrap text-sm ${
-                isActive
-                  ? 'text-[#70007A] border-b-2 border-[#70007A]'
-                  : 'text-neutral-700 hover:text-neutral-900'
-              }`}
-            >
-              {item.name}
-            </Link>
-          );
-        })}
+        {/* Mobile Horizontal Scrollable Categories */}
+        <div className="md:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2 text-[13px]">
+          {defaultNavOrder.map((item) => {
+            const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`px-3 py-1 rounded transition whitespace-nowrap text-xs font-semibold ${
+                  isActive
+                    ? 'bg-white/25 text-white'
+                    : 'text-purple-100/80 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </nav>
   );
 }

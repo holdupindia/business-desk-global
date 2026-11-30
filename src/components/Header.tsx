@@ -109,10 +109,10 @@ export default function Header({ categories, regions }: HeaderProps) {
             </button>
           </div>
         </div>
-
-        {/* Categories Bar */}
-        <HeaderNav categories={categories} regions={regions} />
       </div>
+
+      {/* Sleek Brand Purple Menu Bar */}
+      <HeaderNav categories={categories} regions={regions} />
 
       {/* Mobile Drawer Menu */}
       {mobileDrawerOpen && (
