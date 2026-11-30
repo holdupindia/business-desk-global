@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import prisma from '@/lib/prisma';
+import MarketSnapshotWidget from '@/components/MarketSnapshotWidget';
 import { 
   TrendingUp, 
   ArrowRight, 
@@ -182,33 +183,8 @@ export default async function HomePage() {
 
         {/* Right Column: Market Snapshot & Newsletter Banner */}
         <div className="lg:col-span-3 space-y-5">
-          {/* Market Snapshot Widget */}
-          <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 shadow-2xs">
-            <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
-              <h3 className="text-sm font-extrabold text-neutral-900">
-                Market Snapshot
-              </h3>
-              <BarChart3 size={18} className="text-[#70007A]" />
-            </div>
-
-            <div className="divide-y divide-neutral-100 mt-2">
-              {marketTickers.map((ticker) => (
-                <div
-                  key={ticker.symbol}
-                  className="py-2.5 flex items-center justify-between text-xs"
-                >
-                  <span className="font-bold text-neutral-800">{ticker.symbol}</span>
-                  <div className="flex items-center space-x-3">
-                    <span className="font-semibold text-neutral-900">{ticker.value}</span>
-                    <span className="font-bold text-emerald-600 flex items-center gap-0.5">
-                      <span className="text-[9px]">▲</span>
-                      <span>{ticker.change}</span>
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Market Snapshot Live Automated Widget */}
+          <MarketSnapshotWidget />
 
           {/* Subscribe to Business Desk Global Promo Box */}
           <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#400049] to-[#1c0022] p-5 text-white shadow-sm">
