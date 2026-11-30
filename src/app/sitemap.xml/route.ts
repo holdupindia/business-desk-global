@@ -1,18 +1,29 @@
 import prisma from '@/lib/prisma';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://banglarrajniti.com';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://businessdesk.global';
+  let articles: any[] = [];
+  let categories: any[] = [];
 
-  const articles = await prisma.article.findMany({
-    where: { status: 'PUBLISHED', publishedAt: { lte: new Date() } },
-    select: { slug: true, updatedAt: true },
-    orderBy: { publishedAt: 'desc' },
-    take: 1000,
-  });
-
-  const categories = await prisma.category.findMany({
-    select: { slug: true, updatedAt: true },
-  });
+  try {
+    const [fetchedArticles, fetchedCategories] = await Promise.all([
+      prisma.article.findMany({
+        where: { status: 'PUBLISHED', publishedAt: { lte: new Date() } },
+        select: { slug: true, updatedAt: true },
+        orderBy: { publishedAt: 'desc' },
+        take: 1000,
+      }),
+      prisma.category.findMany({
+        select: { slug: true, updatedAt: true },
+      }),
+    ]);
+    articles = fetchedArticles;
+    categories = fetchedCategories;
+  } catch (error) {
+    console.warn('Sitemap query during build skipped:', error);
+  }
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
