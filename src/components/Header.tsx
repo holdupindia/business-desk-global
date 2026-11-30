@@ -114,28 +114,56 @@ export default function Header({ categories, regions }: HeaderProps) {
       {/* Sleek Brand Purple Menu Bar */}
       <HeaderNav categories={categories} regions={regions} />
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile / Global Drawer Menu */}
       {mobileDrawerOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
-          <div className="w-80 max-w-full bg-white h-full p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
+        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
+          {/* Backdrop click area */}
+          <div
+            className="flex-1 h-full"
+            onClick={() => setMobileDrawerOpen(false)}
+            aria-hidden="true"
+          />
+
+          <aside className="w-80 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto relative z-[101]">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-neutral-200">
-                <span className="font-bold text-lg text-neutral-900">Menu</span>
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between p-5 border-b border-neutral-100 bg-[#70007A] text-white">
+                <div className="flex flex-col leading-none">
+                  <span className="font-anton text-lg tracking-tight uppercase leading-[0.9]">
+                    Business Desk
+                  </span>
+                  <span className="font-anton text-sm tracking-tight text-purple-200 uppercase mt-0.5 leading-[0.9]">
+                    Global
+                  </span>
+                </div>
                 <button
+                  type="button"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="p-1 text-neutral-600 hover:text-black rounded"
+                  className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition"
+                  aria-label="Close menu"
                 >
-                  <X size={22} />
+                  <X size={20} />
                 </button>
               </div>
 
-              <div className="py-4 space-y-1">
+              {/* Navigation Categories */}
+              <div className="p-4 space-y-1">
+                <p className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+                  Sections &amp; Markets
+                </p>
+                <Link
+                  href="/"
+                  onClick={() => setMobileDrawerOpen(false)}
+                  className="block px-3 py-2 text-sm font-semibold text-neutral-800 hover:text-[#70007A] hover:bg-neutral-50 rounded-lg transition"
+                >
+                  Home
+                </Link>
                 {categories.map((c) => (
                   <Link
                     key={c.id}
                     href={`/category/${c.slug}`}
                     onClick={() => setMobileDrawerOpen(false)}
-                    className="block px-3 py-2 text-sm font-semibold text-neutral-800 hover:bg-neutral-100 rounded-md"
+                    className="block px-3 py-2 text-sm font-semibold text-neutral-800 hover:text-[#70007A] hover:bg-neutral-50 rounded-lg transition"
                   >
                     {c.name}
                   </Link>
@@ -143,21 +171,24 @@ export default function Header({ categories, regions }: HeaderProps) {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-neutral-200 space-y-3">
-              <Link
-                href="/admin"
-                className="block text-center w-full py-2.5 px-4 text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 rounded-md"
-              >
-                Editorial CMS Desk
-              </Link>
+            {/* Drawer Footer Actions */}
+            <div className="p-5 border-t border-neutral-100 bg-neutral-50/70 space-y-2.5">
               <Link
                 href="/subscribe"
-                className="block text-center w-full py-2.5 px-4 text-xs font-bold text-white bg-[#70007A] hover:bg-[#590061] rounded-md shadow-sm"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="block text-center w-full py-2.5 px-4 text-xs font-bold text-white bg-[#70007A] hover:bg-[#590061] rounded-lg shadow-sm transition"
               >
                 Subscribe Now
               </Link>
+              <Link
+                href="/admin"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="block text-center w-full py-2.5 px-4 text-xs font-semibold text-neutral-700 bg-white border border-neutral-200 hover:bg-neutral-100 rounded-lg transition"
+              >
+                Newsroom CMS Desk
+              </Link>
             </div>
-          </div>
+          </aside>
         </div>
       )}
     </header>
