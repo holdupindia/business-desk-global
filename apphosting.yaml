@@ -11,7 +11,9 @@ env:
   - variable: NODE_ENV
     value: "production"
   - variable: NEXT_PUBLIC_APP_URL
-    value: "https://businessdesk.global"
+    value: "https://business-desk-global--business-desk-global.asia-southeast1.hosted.app"
+  - variable: DATABASE_URL
+    value: "file:/tmp/dev.db"
   # Managed Google Cloud Secrets:
   # - variable: DATABASE_URL
   #   secret: BDG_DATABASE_URL
