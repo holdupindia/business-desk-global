@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --primary-purple: #70007A;
+  --primary-purple-hover: #590061;
+  --primary-purple-light: #f5e6f6;
+  --market-green: #10b981;
+  --border-subtle: #f1f5f9;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial Serif if needed */
+.font-anton {
+  font-family: var(--font-anton), Impact, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.font-sans-clean {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* Global Black and White Filter for portal images */
+main img,
+article img,
+[data-portal] img {
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+/* Subtle contrast enhancement on hover */
+main .group:hover img,
+article .group:hover img {
+  filter: grayscale(100%) contrast(108%);
+  -webkit-filter: grayscale(100%) contrast(108%);
+}

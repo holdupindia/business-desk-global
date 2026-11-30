@@ -1,0 +1,223 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  TEAM
+  SECTION_EDITOR
+  REPORTER
+  PUBLISHING_MANAGER
+}
+
+enum ArticleStatus {
+  DRAFT
+  SUBMITTED_FOR_REVIEW
+  IN_REVIEW
+  REVISION_REQUESTED
+  APPROVED
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id           String           @id @default(cuid())
+  email        String           @unique
+  name         String
+  passwordHash String
+  role         Role             @default(REPORTER)
+  avatar       String?
+  bio          String?
+  isActive     Boolean          @default(true)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  authoredArticles Article[]    @relation("ArticleAuthor")
+  assignedArticles Article[]    @relation("ArticleAssignedEditor")
+  deskAssignments  DeskAssignment[]
+  auditLogs        AuditLog[]
+  comments         ArticleComment[]
+  notifications    Notification[]
+  mediaAssets      MediaAsset[]
+}
+
+model Category {
+  id          String           @id @default(cuid())
+  name        String
+  slug        String           @unique
+  description String?
+  orderIndex  Int              @default(0)
+  isNavVisible Boolean         @default(true)
+  parentId    String?
+  parent      Category?        @relation("SubCategories", fields: [parentId], references: [id], onDelete: Cascade)
+  children    Category[]       @relation("SubCategories")
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  articles    Article[]
+  desks       DeskAssignment[]
+}
+
+model Region {
+  id          String           @id @default(cuid())
+  name        String
+  slug        String           @unique
+  description String?
+  orderIndex  Int              @default(0)
+  isActive    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  articles    Article[]
+  desks       DeskAssignment[]
+}
+
+model DeskAssignment {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId  String?
+  category    Category?  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  regionId    String?
+  region      Region?    @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  role        Role       @default(SECTION_EDITOR)
+  canApprove  Boolean    @default(true)
+  canPublish  Boolean    @default(false)
+  isPrimary   Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([userId, categoryId, regionId])
+}
+
+model Article {
+  id              String         @id @default(cuid())
+  title           String
+  subtitle        String?
+  slug            String         @unique
+  summary         String
+  contentHtml     String
+  status          ArticleStatus  @default(DRAFT)
+  
+  featuredImage   String?
+  imageCaption    String?
+  imageCredit     String?
+  
+  authorId        String
+  author          User           @relation("ArticleAuthor", fields: [authorId], references: [id])
+  
+  assignedEditorId String?
+  assignedEditor  User?          @relation("ArticleAssignedEditor", fields: [assignedEditorId], references: [id])
+
+  categoryId      String
+  category        Category       @relation(fields: [categoryId], references: [id])
+  
+  regionId        String?
+  region          Region?        @relation(fields: [regionId], references: [id])
+
+  isBreaking      Boolean        @default(false)
+  breakingPriority Int           @default(0)
+  breakingExpiresAt DateTime?
+
+  isLeadStory     Boolean        @default(false)
+  isFeatured      Boolean        @default(false)
+  viewCount       Int            @default(0)
+
+  publishedAt     DateTime?
+  scheduledFor    DateTime?
+
+  seoTitle        String?
+  seoDescription  String?
+  canonicalUrl    String?
+  tags            String?        // Comma separated tags
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  revisions       ArticleRevision[]
+  comments        ArticleComment[]
+
+  @@index([status, publishedAt])
+  @@index([categoryId, status])
+  @@index([regionId, status])
+  @@index([slug])
+}
+
+model ArticleRevision {
+  id           String    @id @default(cuid())
+  articleId    String
+  article      Article   @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  title        String
+  summary      String
+  contentHtml  String
+  changedById  String
+  changeReason String?
+  createdAt    DateTime  @default(now())
+}
+
+model ArticleComment {
+  id         String    @id @default(cuid())
+  articleId  String
+  article    Article   @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content    String
+  createdAt  DateTime  @default(now())
+}
+
+model MediaAsset {
+  id             String    @id @default(cuid())
+  title          String
+  filename       String
+  fileUrl        String
+  mimeType       String
+  sizeBytes      Int
+  width          Int?
+  height         Int?
+  altText        String?
+  caption        String?
+  credit         String?
+  uploadedById   String
+  uploadedBy     User      @relation(fields: [uploadedById], references: [id])
+  createdAt      DateTime  @default(now())
+}
+
+model AuditLog {
+  id              String    @id @default(cuid())
+  action          String
+  entityType      String
+  entityId        String?
+  performedById   String?
+  performedBy     User?     @relation(fields: [performedById], references: [id], onDelete: SetNull)
+  details         String?   // JSON string
+  ipAddress       String?
+  createdAt       DateTime  @default(now())
+
+  @@index([action, createdAt])
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  message     String
+  link        String?
+  isRead      Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+

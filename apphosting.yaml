@@ -1,0 +1,24 @@
+# apphosting.yaml - Firebase App Hosting Configuration for Business Desk Global
+kind: "AppHostingYaml"
+schemaVersion: "v1"
+
+# Build environment settings
+buildConfig:
+  nodeVersion: "20"
+
+# Environmental variables & secrets for production on Google Cloud
+env:
+  - variable: NODE_ENV
+    value: "production"
+  - variable: NEXT_PUBLIC_APP_URL
+    value: "https://businessdesk.global"
+  # Managed Google Cloud Secrets:
+  # - variable: DATABASE_URL
+  #   secret: BDG_DATABASE_URL
+  # - variable: GEMINI_API_KEY
+  #   secret: GEMINI_API_KEY
+  # - variable: CRON_SECRET
+  #   secret: BDG_CRON_SECRET
+  # - variable: SESSION_SECRET
+  #   secret: BDG_SESSION_SECRET
+
