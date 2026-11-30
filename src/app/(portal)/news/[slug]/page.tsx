@@ -170,7 +170,7 @@ export default async function ArticleDetailPage({ params }: Props) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Article Body */}
-        <article className="lg:col-span-8 bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-10 shadow-2xs">
+        <article className="lg:col-span-8 min-w-0 sm:bg-white sm:border sm:border-neutral-200/90 sm:rounded-2xl sm:p-10 sm:shadow-2xs">
           {/* Breadcrumbs & Category Badge */}
           <div className="flex items-center justify-between mb-4">
             <Link
@@ -238,12 +238,13 @@ export default async function ArticleDetailPage({ params }: Props) {
                   src={article.featuredImage}
                   alt={article.imageCaption || article.title}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 800px"
                   className="object-cover"
                   priority
                 />
               </div>
               {(article.imageCaption || article.imageCredit) && (
-                <div className="text-xs text-neutral-500 mt-2.5 flex justify-between">
+                <div className="text-xs text-neutral-500 mt-2.5 flex flex-wrap justify-between gap-2">
                   <span>{article.imageCaption}</span>
                   {article.imageCredit && (
                     <span className="text-neutral-400">Credit: {article.imageCredit}</span>
@@ -254,19 +255,19 @@ export default async function ArticleDetailPage({ params }: Props) {
           )}
 
           {/* Lead Summary Callout */}
-          <div className="text-base sm:text-lg font-medium text-neutral-800 leading-relaxed mb-8 bg-neutral-50/80 p-5 rounded-xl border-l-4 border-[#70007A]">
+          <div className="text-[15px] sm:text-lg font-medium text-neutral-800 leading-relaxed mb-7 bg-neutral-50/90 p-4 sm:p-5 rounded-xl border-l-4 border-[#70007A]">
             {article.summary}
           </div>
 
           {/* Article HTML Content */}
           <div
-            className="prose prose-neutral max-w-none text-neutral-800 leading-relaxed space-y-4 text-base sm:text-lg"
+            className="max-w-none text-neutral-800 text-[16.5px] sm:text-[18px] leading-[1.78] break-words [&>p]:mb-5 [&>p]:leading-[1.78] [&>h2]:text-xl [&>h2]:sm:text-2xl [&>h2]:font-extrabold [&>h2]:text-neutral-900 [&>h2]:mt-8 [&>h2]:mb-3 [&>h3]:text-lg [&>h3]:sm:text-xl [&>h3]:font-bold [&>h3]:text-neutral-900 [&>h3]:mt-7 [&>h3]:mb-3 [&>h3]:leading-snug [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-5 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-5 [&>ol]:space-y-2 [&>blockquote]:border-l-4 [&>blockquote]:border-[#70007A] [&>blockquote]:pl-4 [&>blockquote]:py-3 [&>blockquote]:pr-4 [&>blockquote]:my-6 [&>blockquote]:bg-purple-50/50 [&>blockquote]:rounded-r-lg [&>blockquote]:italic [&>blockquote]:text-neutral-700 [&>a]:text-[#70007A] [&>a]:underline"
             dangerouslySetInnerHTML={{ __html: article.contentHtml }}
           />
         </article>
 
         {/* Right Sidebar: Related & Market Widget */}
-        <aside className="lg:col-span-4 space-y-6">
+        <aside className="lg:col-span-4 min-w-0 space-y-6">
           <div className="bg-white border border-neutral-200/90 p-6 rounded-2xl shadow-2xs">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3 mb-4">
               <h3 className="text-sm font-extrabold text-neutral-900">
