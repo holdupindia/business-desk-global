@@ -45,8 +45,8 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const secret = searchParams.get('secret');
 
-    // Simple security validation for cron runner
-    if (secret !== process.env.CRON_SECRET && secret !== 'businessdesk-cron-trigger-2026') {
+    // Strict security validation for cron runner
+    if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
       return NextResponse.json({ error: 'Unauthorized cron trigger' }, { status: 401 });
     }
 
