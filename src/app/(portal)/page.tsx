@@ -45,7 +45,7 @@ export default async function HomePage() {
           isLeadStory: false,
           isFeatured: false,
         },
-        take: 4,
+        take: 12,
         orderBy: { publishedAt: 'desc' },
         include: { category: true },
       }),
@@ -250,7 +250,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* 4 Column Cards */}
+        {/* 12 Recent Articles in 4 Column Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {topStories.map((story) => (
             <Link
