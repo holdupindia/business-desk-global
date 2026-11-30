@@ -1,6 +1,19 @@
 {
-  "apphosting": {
-    "target": "banglar-rajniti"
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "business-desk-global",
+          "region": "asia-southeast1"
+        }
+      }
+    ]
   }
 }
-

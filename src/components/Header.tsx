@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { Search, Bell, Menu, X } from 'lucide-react';
 import HeaderNav from './HeaderNav';
@@ -13,6 +14,11 @@ interface HeaderProps {
 export default function Header({ categories, regions }: HeaderProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -114,17 +120,17 @@ export default function Header({ categories, regions }: HeaderProps) {
       {/* Sleek Brand Purple Menu Bar */}
       <HeaderNav categories={categories} regions={regions} />
 
-      {/* Mobile / Global Drawer Menu */}
-      {mobileDrawerOpen && (
-        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
+      {/* Mobile / Global Drawer Menu via React Portal directly into body */}
+      {mounted && mobileDrawerOpen && createPortal(
+        <div className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
           {/* Backdrop click area */}
           <div
-            className="flex-1 h-full"
+            className="flex-1 h-full cursor-pointer"
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
           />
 
-          <aside className="w-80 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto relative z-[101]">
+          <aside className="w-80 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto relative z-[10000]">
             <div>
               {/* Drawer Header */}
               <div className="flex items-center justify-between p-5 border-b border-neutral-100 bg-[#70007A] text-white">
@@ -172,7 +178,7 @@ export default function Header({ categories, regions }: HeaderProps) {
             </div>
 
             {/* Drawer Footer Actions */}
-            <div className="p-5 border-t border-neutral-100 bg-neutral-50/70 space-y-2.5">
+            <div className="p-5 border-t border-neutral-100 bg-neutral-50/70 space-y-2.5 pb-20 md:pb-5">
               <Link
                 href="/subscribe"
                 onClick={() => setMobileDrawerOpen(false)}
@@ -189,7 +195,8 @@ export default function Header({ categories, regions }: HeaderProps) {
               </Link>
             </div>
           </aside>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );
