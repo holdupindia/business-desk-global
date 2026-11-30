@@ -57,9 +57,6 @@ export default function MobileBottomNav() {
             >
               <div className="relative">
                 <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
-                {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full" />
-                )}
               </div>
               <span className={`text-[10px] tracking-tight mt-0.5 ${isActive ? 'font-bold' : 'font-medium'}`}>
                 {item.label}
