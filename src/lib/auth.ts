@@ -30,20 +30,23 @@ export async function createSession(user: { id: string; email: string; name: str
     .sign(SECRET_KEY);
 
   const cookieStore = await cookies();
-  cookieStore.set('session_token', token, {
+  const cookieOpts = {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: 'lax' as const,
     path: '/',
     expires: new Date(expiresAt),
-  });
+  };
+  // Firebase Hosting requires '__session' to forward cookies through CDN
+  cookieStore.set('__session', token, cookieOpts);
+  cookieStore.set('session_token', token, cookieOpts);
 
   return token;
 }
 
 export const getSession = cache(async function getSession(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get('session_token')?.value;
+  const token = cookieStore.get('__session')?.value || cookieStore.get('session_token')?.value;
   if (!token) return null;
 
   try {
@@ -56,6 +59,7 @@ export const getSession = cache(async function getSession(): Promise<SessionPayl
 
 export async function clearSession() {
   const cookieStore = await cookies();
+  cookieStore.delete('__session');
   cookieStore.delete('session_token');
 }
 
