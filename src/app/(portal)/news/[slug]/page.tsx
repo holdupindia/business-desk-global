@@ -170,7 +170,7 @@ export default async function ArticleDetailPage({ params }: Props) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Article Body */}
-        <article className="lg:col-span-8 min-w-0 px-2.5 sm:bg-white sm:border sm:border-neutral-200/90 sm:rounded-2xl sm:p-10 sm:shadow-2xs">
+        <article className="lg:col-span-8 min-w-0 px-5 sm:bg-white sm:border sm:border-neutral-200/90 sm:rounded-2xl sm:p-10 sm:shadow-2xs">
           {/* Breadcrumbs & Category Badge */}
           <div className="flex items-center justify-between mb-4">
             <Link
