@@ -165,11 +165,11 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const { id } = await params;
   const existing = await prisma.article.findUnique({ where: { id } });
   if (!existing) {
-    return NextResponse.json({ error: 'প্রতিবেদনটি পাওয়া যায়নি' }, { status: 404 });
+    return NextResponse.json({ error: 'Article not found' }, { status: 404 });
   }
 
   if (session.role === 'REPORTER' && existing.authorId !== session.userId) {
-    return NextResponse.json({ error: 'অন্য প্রতিবেদকের সংবাদ মুছে ফেলার অনুমতি নেই' }, { status: 403 });
+    return NextResponse.json({ error: 'Unauthorized to delete another reporter\'s article' }, { status: 403 });
   }
 
   try {
@@ -207,10 +207,10 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
       console.warn('Revalidation skipped:', e);
     }
 
-    return NextResponse.json({ success: true, message: 'প্রতিবেদনটি সফলভাবে মুছে ফেলা হয়েছে' });
+    return NextResponse.json({ success: true, message: 'Article deleted successfully' });
   } catch (err: any) {
     console.error('Delete article error:', err);
-    return NextResponse.json({ error: err.message || 'প্রতিবেদন মুছে ফেলতে ব্যর্থ হয়েছে' }, { status: 500 });
+    return NextResponse.json({ error: err.message || 'Failed to delete article' }, { status: 500 });
   }
 }
 

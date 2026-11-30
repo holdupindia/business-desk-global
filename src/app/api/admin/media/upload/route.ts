@@ -8,7 +8,7 @@ import { put } from '@vercel/blob';
 export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session) {
-    return NextResponse.json({ error: 'অননুমোদিত অনুরোধ (Unauthorized)' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized request' }, { status: 401 });
   }
 
   try {
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     const naturalHeight = parseFloat((formData.get('naturalHeight') as string) || '0');
 
     if (!file) {
-      return NextResponse.json({ error: 'কোনো ছবি পাওয়া যায়নি' }, { status: 400 });
+      return NextResponse.json({ error: 'No image file uploaded' }, { status: 400 });
     }
 
     const bytes = await file.arrayBuffer();
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     const metadata = await imageProcessor.metadata();
 
     if (!metadata.width || !metadata.height) {
-      return NextResponse.json({ error: 'ছবির মেটাডেটা পড়তে ব্যর্থ হয়েছে' }, { status: 400 });
+      return NextResponse.json({ error: 'Failed to read image metadata' }, { status: 400 });
     }
 
     // Apply 16:9 crop if crop parameters are specified
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: any) {
     console.error('Image upload & processing error:', error);
-    return NextResponse.json({ error: error.message || 'ছবি প্রসেস করতে ব্যর্থ হয়েছে' }, { status: 500 });
+    return NextResponse.json({ error: error.message || 'Failed to process image' }, { status: 500 });
   }
 }
 

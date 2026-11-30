@@ -4,7 +4,7 @@ import prisma from '@/lib/prisma';
 // Endpoint can be triggered by external cron, Vercel Cron, or server daemon
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get('authorization');
-  const cronSecret = process.env.CRON_SECRET || 'banglar-cron-secret-key';
+  const cronSecret = process.env.CRON_SECRET || 'bdg-cron-secret-key';
 
   if (process.env.NODE_ENV === 'production' && authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: 'Unauthorized cron caller' }, { status: 401 });

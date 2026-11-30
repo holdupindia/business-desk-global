@@ -4,7 +4,7 @@ import { Role } from '@prisma/client';
 import { cache } from 'react';
 
 const SECRET_KEY = new TextEncoder().encode(
-  process.env.SESSION_SECRET || 'banglar-rajniti-production-grade-session-secret-key-32chars'
+  process.env.SESSION_SECRET || 'business-desk-global-production-session-secret-key-32chars'
 );
 
 export interface SessionPayload {

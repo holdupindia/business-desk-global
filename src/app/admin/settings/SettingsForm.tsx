@@ -10,7 +10,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Rec
     publicationName: initialSettings.publicationName || 'Business Desk Global',
     tagline: initialSettings.tagline || 'Global Business News, Markets & Insights',
     defaultEdition: initialSettings.defaultEdition || 'Global Edition',
-    contactEmail: initialSettings.contactEmail || 'editorial@banglarrajniti.com',
+    contactEmail: initialSettings.contactEmail || 'editorial@businessdesk.global',
   });
 
   const [saving, setSaving] = useState(false);
