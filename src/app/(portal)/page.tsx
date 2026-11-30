@@ -11,50 +11,55 @@ import {
   BarChart3 
 } from 'lucide-react';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  // Query lead story, top stories, and categorized stories
-  const [leadStory, secondaryStories, topStories] = await Promise.all([
-    // Lead story: "Global Markets Rally on Strong US Jobs Data"
-    prisma.article.findFirst({
-      where: {
-        status: 'PUBLISHED',
-        isLeadStory: true,
-      },
-      include: { category: true, author: true },
-    }),
-    // 3 Secondary stories for the middle column in hero:
-    // AI Investment Surges, Global Trade Outlook, Sustainability Moves...
-    prisma.article.findMany({
-      where: {
-        status: 'PUBLISHED',
-        isLeadStory: false,
-        isFeatured: true,
-      },
-      take: 3,
-      orderBy: { publishedAt: 'desc' },
-      include: { category: true },
-    }),
-    // Top stories 4-column row:
-    // Oil Prices, Apple Expands India, Global Investors Bet Big on Clean Energy, Why Resilient Leadership Matters
-    prisma.article.findMany({
-      where: {
-        status: 'PUBLISHED',
-        isLeadStory: false,
-        isFeatured: false,
-      },
-      take: 4,
-      orderBy: { publishedAt: 'desc' },
-      include: { category: true },
-    }),
-  ]);
+  let leadStory = null;
+  let secondaryStories: any[] = [];
+  let topStories: any[] = [];
+  let activeLead = null;
 
-  // Fallback if leadStory not found
-  const activeLead = leadStory || (await prisma.article.findFirst({
-    where: { status: 'PUBLISHED' },
-    include: { category: true, author: true },
-  }));
+  try {
+    const results = await Promise.all([
+      prisma.article.findFirst({
+        where: {
+          status: 'PUBLISHED',
+          isLeadStory: true,
+        },
+        include: { category: true, author: true },
+      }),
+      prisma.article.findMany({
+        where: {
+          status: 'PUBLISHED',
+          isLeadStory: false,
+          isFeatured: true,
+        },
+        take: 3,
+        orderBy: { publishedAt: 'desc' },
+        include: { category: true },
+      }),
+      prisma.article.findMany({
+        where: {
+          status: 'PUBLISHED',
+          isLeadStory: false,
+          isFeatured: false,
+        },
+        take: 4,
+        orderBy: { publishedAt: 'desc' },
+        include: { category: true },
+      }),
+    ]);
+    leadStory = results[0];
+    secondaryStories = results[1];
+    topStories = results[2];
+
+    activeLead = leadStory || (await prisma.article.findFirst({
+      where: { status: 'PUBLISHED' },
+      include: { category: true, author: true },
+    }));
+  } catch (e) {
+    console.warn('Database not connected during static generation, dynamic fallback active.');
+  }
 
   // Quick category shortcuts for mobile view
   const mobileShortcuts = [
