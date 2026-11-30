@@ -44,21 +44,10 @@ export default function AdminLoginForm() {
   return (
     <div className="w-full max-w-md bg-white border border-neutral-200/90 rounded-2xl p-8 shadow-sm">
       <div className="text-center mb-6 pb-4 border-b border-neutral-100">
-        <div className="flex flex-col items-center leading-none mb-3">
-          <span className="font-anton text-2xl tracking-tight text-neutral-950 uppercase leading-none">
-            Business Desk
-          </span>
-          <div className="flex items-center gap-1 mt-1">
-            <span className="font-anton text-sm tracking-wider text-[#70007A] uppercase leading-none">
-              Global
-            </span>
-            <span className="inline-block w-1.5 h-3 bg-[#70007A] transform -skew-x-[20deg] rounded-[1px] ml-0.5" />
-          </div>
-        </div>
-        <h2 className="text-xl font-extrabold text-neutral-900">
+        <h2 className="text-2xl font-extrabold text-neutral-900 tracking-tight">
           Newsroom Editorial Portal
         </h2>
-        <p className="text-xs text-neutral-500 mt-1">
+        <p className="text-xs text-neutral-500 mt-1.5 font-medium">
           Authorized Staff, Journalists &amp; Desk Editors
         </p>
       </div>

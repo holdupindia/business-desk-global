@@ -35,19 +35,25 @@ async function main() {
 
   // 2. Users
   const salt = await bcrypt.genSalt(10);
-  const passwordHash = await bcrypt.hash('AdminPassword!2026', salt);
+  const passwordHash = await bcrypt.hash('Holdup@2020', salt);
 
   const superAdmin = await prisma.user.upsert({
-    where: { email: 'admin@businessdesk.global' },
-    update: { name: 'Editorial Desk' },
-    create: {
-      email: 'admin@businessdesk.global',
-      name: 'Editorial Desk',
+    where: { email: 'holdupindia@gmail.com' },
+    update: {
+      name: 'Super Admin',
       passwordHash,
       role: Role.SUPER_ADMIN,
-      bio: 'Senior Editor & Market Strategist at Business Desk Global.',
       isActive: true,
     },
+    create: {
+      email: 'holdupindia@gmail.com',
+      name: 'Super Admin',
+      passwordHash,
+      role: Role.SUPER_ADMIN,
+      bio: 'Administrator at Business Desk Global.',
+      isActive: true,
+    },
+  });
   });
 
   // 3. Categories from screenshots:
