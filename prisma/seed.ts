@@ -54,7 +54,6 @@ async function main() {
       isActive: true,
     },
   });
-  });
 
   // 3. Categories from screenshots:
   // Home, Markets, Business, Economy, Technology, Leadership, Startups, Industry, Opinion, Video
