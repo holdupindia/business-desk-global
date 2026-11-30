@@ -18,27 +18,86 @@ const anton = Anton({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
   return {
     title: {
       default: `${settings.publicationName} — ${settings.tagline}`,
       template: `%s | ${settings.publicationName}`,
     },
     description: settings.tagline,
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
+    metadataBase: new URL(baseUrl),
+    alternates: {
+      canonical: './',
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'en_US',
+      siteName: settings.publicationName,
+      title: `${settings.publicationName} — ${settings.tagline}`,
+      description: settings.tagline,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${settings.publicationName} — ${settings.tagline}`,
+      description: settings.tagline,
+    },
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getSiteSettings();
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'NewsMediaOrganization',
+        '@id': `${baseUrl}/#organization`,
+        name: settings.publicationName,
+        url: baseUrl,
+        description: settings.tagline,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}/#website`,
+        url: baseUrl,
+        name: settings.publicationName,
+        publisher: { '@id': `${baseUrl}/#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${baseUrl}/search?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`${inter.variable} ${anton.variable}`}
     >
       <body className="antialiased min-h-screen font-sans bg-white text-neutral-900">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         {children}
       </body>
     </html>

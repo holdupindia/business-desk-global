@@ -16,9 +16,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = await prisma.category.findUnique({ where: { slug } });
   if (!category) return { title: 'Category Not Found' };
 
+  const description = category.description || `Latest ${category.name} news, market analysis and intelligence.`;
   return {
     title: `${category.name} | Business Desk Global`,
-    description: category.description || `Latest ${category.name} news, market analysis and intelligence.`,
+    description,
+    alternates: {
+      canonical: `/category/${slug}`,
+    },
+    openGraph: {
+      title: `${category.name} | Business Desk Global`,
+      description,
+      type: 'website',
+    },
   };
 }
 

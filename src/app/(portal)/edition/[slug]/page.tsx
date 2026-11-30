@@ -16,9 +16,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const region = await prisma.region.findUnique({ where: { slug } });
   if (!region) return { title: 'Edition Not Found' };
 
+  const description = region.description || `Latest business news, economic updates and market coverage from ${region.name}.`;
   return {
     title: `${region.name} Edition | Business Desk Global`,
-    description: region.description || `Latest business news, economic updates and market coverage from ${region.name}.`,
+    description,
+    alternates: {
+      canonical: `/edition/${slug}`,
+    },
+    openGraph: {
+      title: `${region.name} Edition | Business Desk Global`,
+      description,
+      type: 'website',
+    },
   };
 }
 

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { Search, Bell, Menu, X } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
 import HeaderNav from './HeaderNav';
 
 interface HeaderProps {
@@ -11,13 +11,32 @@ interface HeaderProps {
   regions: { id: string; name: string; slug: string }[];
 }
 
+const BRAND_PREFIX = 'Business Desk';
+const BRAND_SUFFIX = ' Global';
+const FULL_BRAND = BRAND_PREFIX + BRAND_SUFFIX;
+
 export default function Header({ categories, regions }: HeaderProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [mounted, setMounted] = useState(false);
+  const [typedCount, setTypedCount] = useState(0);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    setTypedCount(0);
+    let current = 0;
+    const interval = setInterval(() => {
+      current += 1;
+      setTypedCount(current);
+      if (current >= FULL_BRAND.length) {
+        clearInterval(interval);
+      }
+    }, 65);
+
+    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -51,23 +70,41 @@ export default function Header({ categories, regions }: HeaderProps) {
         <div className="h-16 sm:h-20 flex items-center justify-between gap-4">
           {/* Logo and Tagline */}
           <div className="flex items-center gap-6">
-            <Link href="/" className="flex flex-col justify-center leading-none select-none group">
-              <span className="font-anton text-2xl sm:text-3.5xl tracking-tight text-neutral-950 uppercase leading-[0.9]">
-                Business Desk
-              </span>
-              <div className="flex items-center leading-none mt-1 sm:mt-1.5">
-                <span className="font-anton text-xl sm:text-2.5xl tracking-tight text-[#70007A] uppercase leading-[0.9]">
-                  Global
-                </span>
+            <Link
+              href="/"
+              className="relative inline-flex items-center select-none group whitespace-nowrap font-anton text-[25px] sm:text-[38px] tracking-[0.03em] uppercase leading-none"
+            >
+              <span className="sr-only">{FULL_BRAND}</span>
+              {/* Invisible sizer to prevent layout shift during typewriter animation */}
+              <span className="invisible inline-flex items-center" aria-hidden="true">
+                <span>{BRAND_PREFIX}</span>
+                <span>{BRAND_SUFFIX}</span>
                 <svg
-                  className="h-5 sm:h-6 w-auto text-[#70007A] inline-block ml-0.5 -translate-y-px animate-cursor-blink"
-                  viewBox="0 0 24 36"
+                  className="h-[28px] sm:h-[42px] w-[14px] sm:w-[20px] shrink-0 inline-block ml-0.5"
+                  viewBox="4 2 15 32"
                   fill="currentColor"
-                  aria-hidden="true"
                 >
-                  <polygon points="10,2 22,2 14,34 2,34" />
+                  <polygon points="12,2 19,2 11,34 4,34" />
                 </svg>
-              </div>
+              </span>
+              {/* Animated typewriter masthead */}
+              <span className="absolute inset-0 inline-flex items-center" aria-hidden="true">
+                <span className="text-black">
+                  {BRAND_PREFIX.slice(0, Math.min(typedCount, BRAND_PREFIX.length))}
+                </span>
+                {typedCount > BRAND_PREFIX.length && (
+                  <span className="text-[#70007A] whitespace-pre">
+                    {BRAND_SUFFIX.slice(0, typedCount - BRAND_PREFIX.length)}
+                  </span>
+                )}
+                <svg
+                  className="h-[28px] sm:h-[42px] w-[14px] sm:w-[20px] shrink-0 text-[#70007A] inline-block ml-0.5 animate-cursor-blink"
+                  viewBox="4 2 15 32"
+                  fill="currentColor"
+                >
+                  <polygon points="12,2 19,2 11,34 4,34" />
+                </svg>
+              </span>
             </Link>
 
             {/* Subtitle / Tagline separator */}
@@ -87,15 +124,6 @@ export default function Header({ categories, regions }: HeaderProps) {
             >
               <Search size={20} strokeWidth={2.2} />
             </Link>
-
-            <button
-              type="button"
-              aria-label="Notifications"
-              className="hidden sm:flex p-2 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition relative"
-            >
-              <Bell size={20} strokeWidth={2.2} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#70007A] rounded-full ring-2 ring-white"></span>
-            </button>
 
             <Link
               href="/subscribe"

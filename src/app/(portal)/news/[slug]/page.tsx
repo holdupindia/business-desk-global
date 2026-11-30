@@ -48,6 +48,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: article.canonicalUrl || `${process.env.NEXT_PUBLIC_APP_URL || ''}/news/${article.slug}`,
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
   };
 }
 
@@ -67,11 +77,13 @@ export default async function ArticleDetailPage({ params }: Props) {
     notFound();
   }
 
-  // Increment view count
-  await prisma.article.update({
-    where: { id: article.id },
-    data: { viewCount: { increment: 1 } },
-  });
+  // Increment view count (skip in development to avoid SQLite writes triggering Turbopack Fast Refresh)
+  if (process.env.NODE_ENV === 'production') {
+    await prisma.article.update({
+      where: { id: article.id },
+      data: { viewCount: { increment: 1 } },
+    });
+  }
 
   // Fetch related articles
   const relatedArticles = await prisma.article.findMany({
@@ -86,25 +98,67 @@ export default async function ArticleDetailPage({ params }: Props) {
   });
 
   const settings = await getSiteSettings();
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const articleUrl = `${baseUrl}/news/${article.slug}`;
+  const wordCount = article.contentHtml
+    .replace(/<[^>]+>/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: article.title,
-    description: article.summary,
-    image: article.featuredImage ? [article.featuredImage] : [],
-    datePublished: article.publishedAt?.toISOString(),
-    dateModified: article.updatedAt.toISOString(),
-    author: [
+    '@graph': [
       {
-        '@type': 'Person',
-        name: article.author.name,
+        '@type': 'NewsArticle',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': articleUrl,
+        },
+        headline: article.title,
+        description: article.seoDescription || article.summary,
+        image: article.featuredImage ? [article.featuredImage] : [],
+        datePublished: article.publishedAt?.toISOString(),
+        dateModified: article.updatedAt.toISOString(),
+        articleSection: article.category.name,
+        keywords: article.tags || undefined,
+        wordCount,
+        author: [
+          {
+            '@type': article.author.name === settings.publicationName ? 'Organization' : 'Person',
+            name: article.author.name,
+          },
+        ],
+        publisher: {
+          '@type': 'NewsMediaOrganization',
+          name: settings.publicationName,
+          url: baseUrl,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: baseUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: article.category.name,
+            item: `${baseUrl}/category/${article.category.slug}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: article.title,
+            item: articleUrl,
+          },
+        ],
       },
     ],
-    publisher: {
-      '@type': 'Organization',
-      name: settings.publicationName,
-    },
   };
 
   return (

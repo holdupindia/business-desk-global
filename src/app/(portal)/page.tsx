@@ -81,126 +81,128 @@ export default async function HomePage() {
   return (
     <div className="space-y-10">
       {/* ================= HERO SECTION ================= */}
-      {/* Desktop: 3 Columns (Lead Story 5.5 cols, Secondary 3.5 cols, Market/Newsletter 3 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        
-        {/* Left: Lead Story Card with Dark Overlay & Wall Street image */}
-        <div className="lg:col-span-6 xl:col-span-6">
-          {activeLead && (
-            <div className="relative rounded-2xl overflow-hidden aspect-video bg-neutral-900 group shadow-sm flex flex-col justify-end p-6 sm:p-8">
-              {/* Background Image */}
-              {activeLead.featuredImage && (
-                <Image
-                  src={activeLead.featuredImage}
-                  alt={activeLead.title}
-                  fill
-                  priority
-                  className="object-cover opacity-65 group-hover:scale-103 transition-transform duration-500 ease-out"
-                />
+      {/* Full-width Lead Story on top, remaining hero items aligned cleanly underneath */}
+      <div className="space-y-8">
+        {/* Full-Width Lead Story Card */}
+        {activeLead && (
+          <div className="relative w-full rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[420px] lg:min-h-[480px] bg-neutral-900 group shadow-sm flex flex-col justify-end p-6 sm:p-10 lg:p-12">
+            {/* Background Image */}
+            {activeLead.featuredImage && (
+              <Image
+                src={activeLead.featuredImage}
+                alt={activeLead.title}
+                fill
+                priority
+                sizes="(max-width: 1240px) 100vw, 1240px"
+                className="object-cover opacity-65 group-hover:scale-103 transition-transform duration-500 ease-out"
+              />
+            )}
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent" />
+
+            {/* Card Content */}
+            <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
+              {/* Category Badge */}
+              <div>
+                <span className="inline-block px-3 py-1 text-xs font-bold text-white bg-[#70007A] rounded-md tracking-wide">
+                  {activeLead.category.name}
+                </span>
+              </div>
+
+              {/* Headline */}
+              <Link href={`/news/${activeLead.slug}`} className="block">
+                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.15] tracking-tight group-hover:text-neutral-100 transition">
+                  {activeLead.title}
+                </h1>
+              </Link>
+
+              {/* Subtitle */}
+              {activeLead.subtitle && (
+                <p className="text-xs sm:text-base text-neutral-300 line-clamp-2 leading-relaxed max-w-2xl">
+                  {activeLead.subtitle}
+                </p>
               )}
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent" />
 
-              {/* Card Content */}
-              <div className="relative z-10 space-y-3 sm:space-y-4">
-                {/* Category Badge */}
-                <div>
-                  <span className="inline-block px-2.5 py-1 text-xs font-bold text-white bg-[#70007A] rounded-md tracking-wide">
-                    {activeLead.category.name}
-                  </span>
-                </div>
-
-                {/* Headline */}
-                <Link href={`/news/${activeLead.slug}`} className="block">
-                  <h1 className="text-2xl sm:text-3xl lg:text-3.5xl font-extrabold text-white leading-[1.2] tracking-tight group-hover:text-neutral-100 transition">
-                    {activeLead.title}
-                  </h1>
+              {/* Read Full Story Button & Carousel Dots */}
+              <div className="flex items-center justify-between pt-2">
+                <Link
+                  href={`/news/${activeLead.slug}`}
+                  className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 bg-[#70007A] hover:bg-[#590061] text-white text-xs sm:text-sm font-bold rounded-lg transition"
+                >
+                  <span>Read Full Story</span>
+                  <ArrowRight size={16} />
                 </Link>
 
-                {/* Subtitle */}
-                {activeLead.subtitle && (
-                  <p className="text-xs sm:text-sm text-neutral-300 line-clamp-2 leading-relaxed">
-                    {activeLead.subtitle}
-                  </p>
-                )}
-
-                {/* Read Full Story Button & Carousel Dots */}
-                <div className="flex items-center justify-between pt-2">
-                  <Link
-                    href={`/news/${activeLead.slug}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 bg-[#70007A] hover:bg-[#590061] text-white text-xs sm:text-sm font-bold rounded-lg transition"
-                  >
-                    <span>Read Full Story</span>
-                    <ArrowRight size={16} />
-                  </Link>
-
-                  {/* Indicators / Slider dots */}
-                  <div className="flex items-center space-x-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#70007A]"></span>
-                    <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                    <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                    <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                  </div>
+                {/* Indicators / Slider dots */}
+                <div className="flex items-center space-x-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#70007A]"></span>
+                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
+                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
+                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
                 </div>
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* Center / Secondary 3 Stacked Stories (Visible in desktop hero, or under hero) */}
-        <div className="lg:col-span-3 space-y-5">
-          {secondaryStories.map((story) => (
-            <Link
-              key={story.id}
-              href={`/news/${story.slug}`}
-              className="group flex gap-3.5 sm:gap-4 items-start"
-            >
-              {story.featuredImage && (
-                <div className="relative w-28 sm:w-32 aspect-video shrink-0 rounded-xl overflow-hidden bg-neutral-100">
-                  <Image
-                    src={story.featuredImage}
-                    alt={story.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition duration-300"
-                  />
+        {/* Secondary Stories & Market/Subscribe aligned underneath */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Secondary 3 Stacked Stories */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-3.5">
+            {secondaryStories.map((story) => (
+              <Link
+                key={story.id}
+                href={`/news/${story.slug}`}
+                className="group flex gap-3.5 sm:gap-4 items-center p-3 rounded-2xl bg-white border border-neutral-200/80 hover:border-purple-200 hover:shadow-sm transition-all duration-300"
+              >
+                {story.featuredImage && (
+                  <div className="relative w-28 sm:w-36 aspect-video shrink-0 rounded-xl overflow-hidden bg-neutral-100">
+                    <Image
+                      src={story.featuredImage}
+                      alt={story.title}
+                      fill
+                      sizes="(max-width: 640px) 112px, 144px"
+                      className="object-cover group-hover:scale-105 transition duration-300"
+                    />
+                  </div>
+                )}
+                <div className="flex-1 space-y-1">
+                  <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block">
+                    {story.category.name}
+                  </span>
+                  <h3 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#70007A] transition line-clamp-2 leading-snug">
+                    {story.title}
+                  </h3>
+                  <div className="flex items-center gap-1 text-[11px] text-neutral-500 pt-1">
+                    <Clock size={12} />
+                    <span>4 min read</span>
+                  </div>
                 </div>
-              )}
-              <div className="flex-1 space-y-1">
-                <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block">
-                  {story.category.name}
-                </span>
-                <h3 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#70007A] transition line-clamp-2 leading-snug">
-                  {story.title}
-                </h3>
-                <div className="flex items-center gap-1 text-[11px] text-neutral-500 pt-1">
-                  <Clock size={12} />
-                  <span>4 min read</span>
-                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Market Snapshot & Newsletter Banner aligned side-by-side on desktop */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
+            {/* Market Snapshot Live Automated Widget */}
+            <MarketSnapshotWidget />
+
+            {/* Subscribe to Business Desk Global Promo Box */}
+            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#400049] to-[#1c0022] p-6 text-white shadow-sm flex flex-col justify-between">
+              {/* Background globe visual hint */}
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-full border border-purple-400/20 opacity-30 pointer-events-none" />
+              <div className="relative z-10 space-y-3">
+                <h4 className="text-base font-bold tracking-tight text-white leading-snug">
+                  Subscribe to<br />Business Desk Global
+                </h4>
+                <p className="text-xs text-purple-200 leading-relaxed">
+                  Get the top business stories, market updates and insights delivered to your inbox.
+                </p>
               </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* Right Column: Market Snapshot & Newsletter Banner */}
-        <div className="lg:col-span-3 space-y-5">
-          {/* Market Snapshot Live Automated Widget */}
-          <MarketSnapshotWidget />
-
-          {/* Subscribe to Business Desk Global Promo Box */}
-          <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#400049] to-[#1c0022] p-5 text-white shadow-sm">
-            {/* Background globe visual hint */}
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-full border border-purple-400/20 opacity-30 pointer-events-none" />
-            <div className="relative z-10 space-y-2.5">
-              <h4 className="text-sm font-bold tracking-tight text-white leading-snug">
-                Subscribe to<br />Business Desk Global
-              </h4>
-              <p className="text-[11px] text-purple-200 leading-relaxed">
-                Get the top business stories, market updates and insights delivered to your inbox.
-              </p>
-              <div className="pt-2">
+              <div className="relative z-10 pt-4">
                 <Link
                   href="/subscribe"
-                  className="inline-flex items-center justify-between w-full px-4 py-2 bg-white hover:bg-neutral-100 text-[#70007A] text-xs font-bold rounded-lg shadow transition"
+                  className="inline-flex items-center justify-between w-full px-4 py-2.5 bg-white hover:bg-neutral-100 text-[#70007A] text-xs font-bold rounded-lg shadow transition"
                 >
                   <span>Subscribe Now</span>
                   <ArrowRight size={14} />
@@ -209,7 +211,6 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-
       </div>
 
       {/* ================= MOBILE PILL SHORTCUTS ================= */}
@@ -249,36 +250,53 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* 4 Column Cards as shown in screenshot */}
+        {/* 4 Column Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {topStories.map((story) => (
             <Link
               key={story.id}
               href={`/news/${story.slug}`}
-              className="group flex flex-col space-y-3"
+              className="group bg-white border border-neutral-200/80 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md hover:border-purple-200 hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
             >
               {story.featuredImage && (
-                <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-neutral-100">
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-100">
                   <Image
                     src={story.featuredImage}
                     alt={story.title}
                     fill
-                    className="object-cover group-hover:scale-104 transition duration-300"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-105 transition duration-500 ease-out"
                   />
-                </div>
-              )}
-              <div className="space-y-1.5 flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#70007A] text-[10px] font-bold text-white uppercase tracking-wider shadow-xs">
                     {story.category.name}
                   </span>
-                  <h3 className="text-sm font-bold text-neutral-900 group-hover:text-[#70007A] transition line-clamp-2 leading-snug">
+                </div>
+              )}
+              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  {!story.featuredImage && (
+                    <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block">
+                      {story.category.name}
+                    </span>
+                  )}
+                  <h3 className="text-[15px] font-bold text-neutral-900 group-hover:text-[#70007A] transition line-clamp-2 leading-snug">
                     {story.title}
                   </h3>
+                  {(story.subtitle || story.content) && (
+                    <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed">
+                      {story.subtitle || story.content.replace(/<[^>]+>/g, '').trim()}
+                    </p>
+                  )}
                 </div>
-                <div className="flex items-center gap-1 text-[11px] text-neutral-500 pt-1">
-                  <Clock size={12} />
-                  <span>3 min read</span>
+                <div className="flex items-center justify-between pt-3 border-t border-neutral-100 text-[11px] text-neutral-500">
+                  <div className="flex items-center gap-1.5">
+                    <Clock size={12} />
+                    <span>3 min read</span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#70007A] group-hover:translate-x-0.5 transition-transform">
+                    <span>Read</span>
+                    <ArrowRight size={12} />
+                  </span>
                 </div>
               </div>
             </Link>

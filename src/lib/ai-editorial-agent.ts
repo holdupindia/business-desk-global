@@ -1,5 +1,6 @@
 import prisma from '@/lib/prisma';
 import { ArticleStatus } from '@prisma/client';
+import { GoogleGenAI } from '@google/genai';
 
 export interface GeneratedStoryResult {
   title: string;
@@ -94,6 +95,11 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
       caption: 'Senior executives conferring on corporate restructurings and acquisitions',
       credit: 'Harvard Business Review',
     },
+    {
+      url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Executive leadership team reviewing quarterly strategic initiatives',
+      credit: 'Financial Times',
+    },
   ],
   startups: [
     {
@@ -101,12 +107,22 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
       caption: 'Early-stage venture capital pitch and product strategy review',
       credit: 'TechCrunch Wire',
     },
+    {
+      url: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Technology startup founders collaborating on product architecture',
+      credit: 'Venture Wire',
+    },
   ],
   sustainability: [
     {
       url: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80',
       caption: 'Corporate sustainability benchmarks and sustainable supply metrics',
       credit: 'ESG Monitor / Reuters',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Industrial clean-energy grid and decarbonization infrastructure',
+      credit: 'ESG Monitor',
     },
   ],
 };
@@ -160,12 +176,20 @@ const RESEARCH_TOPICS = [
   },
 ];
 
-function generateSlug(title: string): string {
-  return title
+function generateSlug(title: string, existingSlugs: Set<string>): string {
+  const baseSlug = title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)+/g, '')
-    + '-' + Math.random().toString(36).substring(2, 7);
+    .slice(0, 75)
+    .replace(/-+$/g, '');
+
+  let candidate = baseSlug || `story-${Date.now()}`;
+  if (existingSlugs.has(candidate)) {
+    candidate = `${candidate}-${Math.random().toString(36).substring(2, 6)}`;
+  }
+  existingSlugs.add(candidate);
+  return candidate;
 }
 
 // Clean any accidental emojis, informal language, or conversational artifacts
@@ -174,6 +198,30 @@ function sanitizeEditorialText(text: string): string {
     .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+// Pick an image that has not been used in existing articles (or earlier in the same batch)
+function pickUniqueImage(sector: string, usedImages: Set<string>) {
+  const sectorPool = REAL_IMAGE_LIBRARY[sector] || REAL_IMAGE_LIBRARY['markets'];
+  const unusedInSector = sectorPool.filter((img) => !usedImages.has(img.url));
+  if (unusedInSector.length > 0) {
+    const chosen = unusedInSector[Math.floor(Math.random() * unusedInSector.length)];
+    usedImages.add(chosen.url);
+    return chosen;
+  }
+
+  // Fallback across all categories to avoid repeating an already-used image
+  const allPools = Object.values(REAL_IMAGE_LIBRARY).flat();
+  const unusedAnywhere = allPools.filter((img) => !usedImages.has(img.url));
+  if (unusedAnywhere.length > 0) {
+    const chosen = unusedAnywhere[Math.floor(Math.random() * unusedAnywhere.length)];
+    usedImages.add(chosen.url);
+    return chosen;
+  }
+
+  const fallback = sectorPool[Math.floor(Math.random() * sectorPool.length)];
+  usedImages.add(fallback.url);
+  return fallback;
 }
 
 export async function runAIEditorialAgent(options: {
@@ -199,13 +247,159 @@ export async function runAIEditorialAgent(options: {
 
   // 3. Strict Deduplication against existing database records
   const existingArticles = await prisma.article.findMany({
-    select: { title: true, summary: true, slug: true },
+    select: { title: true, summary: true, slug: true, featuredImage: true },
     take: 100,
   });
 
   const existingTitlesLower = new Set(
     existingArticles.map((a) => a.title.toLowerCase().trim())
   );
+  const existingSlugs = new Set(existingArticles.map((a) => a.slug));
+  const usedImages = new Set(
+    existingArticles
+      .map((a) => a.featuredImage)
+      .filter((url): url is string => Boolean(url))
+  );
+
+  // 4. Try Live Gemini AI Editorial Generation with Google Search Grounding
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (apiKey) {
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const targetSectors = options.categorySlug
+        ? [options.categorySlug]
+        : Array.from(categoryMap.keys());
+      const recentTitlesList = existingArticles
+        .slice(0, 25)
+        .map((a) => `- ${a.title}`)
+        .join('\n');
+
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      const prompt = `You are the Senior Managing Editor at Business Desk Global (style: Wall Street Journal / Financial Times).
+Today's date is ${todayStr}. Use Google Search to find the biggest, most trending, high-impact global business, financial market, macroeconomic, tech, or corporate stories happening right now (${todayStr} / this week), and write ${count} original, authoritative news article(s).
+
+Prioritize trending, widely discussed developments (major market movers, central bank decisions, major earnings, M&A deals, AI/semiconductor breakthroughs, trade/policy shifts, or high-profile leadership/startup news) over generic evergreen topics.
+
+Allowed categorySlug values: ${targetSectors.join(', ')}
+
+Do NOT cover or duplicate these recent headlines:
+${recentTitlesList || '(none)'}
+
+Requirements:
+- Ground every article in current real-world facts, figures, and context from Google Search.
+- Target 500-750 words per article in "contentHtml" with clear analytical depth.
+- Strictly SEO-friendly structure:
+  * "title": 55-70 chars, front-loaded with primary search keywords and entity names for Google Discover & SERP CTR.
+  * "summary": 140-160 chars meta-description style summary with primary keywords.
+  * Include natural, high-intent keywords, named entities (companies, central banks, tickers, regions), and semantic variations without keyword stuffing.
+  * Use 3-4 scannable, keyword-rich <h3 class="text-xl font-bold text-neutral-900 mt-6 mb-3"> subheadings across the article.
+- Zero emojis, zero informal/conversational language.
+- Professional financial journalism tone.
+- Return ONLY a valid JSON array of ${count} object(s) with these exact keys:
+  - "title": string (SEO-optimized headline, 55-70 chars preferred, max 100 chars)
+  - "subtitle": string (concise deck/subheadline, 1-2 sentences)
+  - "summary": string (140-160 char SEO meta summary)
+  - "categorySlug": string (must be one of the allowed categorySlug values)
+  - "tags": string (5-7 comma-separated SEO keywords & entities, e.g. "MARKETS, Federal Reserve, Treasury Yields, Wall Street, Monetary Policy")
+  - "contentHtml": string (well-structured HTML using <p class="lead font-medium text-lg text-neutral-800 leading-relaxed mb-4">, <h3 class="text-xl font-bold text-neutral-900 mt-6 mb-3">, <p class="mb-4">, and <blockquote class="border-l-4 border-[#70007A] pl-4 italic my-6 text-neutral-700 bg-purple-50/50 p-4 rounded-r-lg">)`;
+
+      const response = await ai.models.generateContent({
+        model: 'gemini-3.8-flash',
+        contents: prompt,
+        config: {
+          tools: [{ googleSearch: {} }],
+        },
+      });
+
+      const rawText = (response.text || '').trim();
+      const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0]) as Array<{
+          title: string;
+          subtitle: string;
+          summary: string;
+          categorySlug: string;
+          tags: string;
+          contentHtml: string;
+        }>;
+
+        const geminiResults: GeneratedStoryResult[] = [];
+        for (const draft of parsed.slice(0, count)) {
+          if (!draft?.title || !draft?.contentHtml) continue;
+          const title = sanitizeEditorialText(draft.title);
+          if (existingTitlesLower.has(title.toLowerCase())) continue;
+
+          const sector = categoryMap.has(draft.categorySlug)
+            ? draft.categorySlug
+            : options.categorySlug || 'markets';
+          const catId = categoryMap.get(sector) || categories[0]?.id;
+          const chosenImage = pickUniqueImage(sector, usedImages);
+          const slug = generateSlug(title, existingSlugs);
+          const subtitle = sanitizeEditorialText(draft.subtitle || '');
+          const summary = sanitizeEditorialText(draft.summary || subtitle);
+          const tags = sanitizeEditorialText(draft.tags || `${sector.toUpperCase()}, Markets, Global Business`);
+          const seoTitle = title.slice(0, 70);
+          const seoDescription = summary.slice(0, 160);
+
+          await prisma.article.upsert({
+            where: { slug },
+            update: {
+              title,
+              subtitle,
+              summary,
+              seoTitle,
+              seoDescription,
+              contentHtml: draft.contentHtml,
+              categoryId: catId,
+              featuredImage: chosenImage.url,
+              imageCaption: chosenImage.caption,
+              imageCredit: chosenImage.credit,
+              status: publishDirectly ? ArticleStatus.PUBLISHED : ArticleStatus.SUBMITTED_FOR_REVIEW,
+              publishedAt: new Date(),
+              tags,
+            },
+            create: {
+              title,
+              slug,
+              subtitle,
+              summary,
+              seoTitle,
+              seoDescription,
+              contentHtml: draft.contentHtml,
+              categoryId: catId,
+              authorId: author.id,
+              featuredImage: chosenImage.url,
+              imageCaption: chosenImage.caption,
+              imageCredit: chosenImage.credit,
+              status: publishDirectly ? ArticleStatus.PUBLISHED : ArticleStatus.SUBMITTED_FOR_REVIEW,
+              publishedAt: new Date(),
+              tags,
+            },
+          });
+
+          geminiResults.push({
+            title,
+            subtitle,
+            summary,
+            contentHtml: draft.contentHtml,
+            categorySlug: sector,
+            featuredImage: chosenImage.url,
+            imageCaption: chosenImage.caption,
+            imageCredit: chosenImage.credit,
+            tags,
+            slug,
+          });
+        }
+
+        if (geminiResults.length > 0) {
+          return geminiResults;
+        }
+      }
+    } catch (geminiErr) {
+      console.warn('Gemini AI Editorial generation unavailable, falling back to curated topics:', geminiErr);
+    }
+  }
 
   // Filter candidate topics by category and ensure no duplicates
   const availableTopics = RESEARCH_TOPICS.filter((item) => {
@@ -242,16 +436,17 @@ export async function runAIEditorialAgent(options: {
     let catId = categoryMap.get(item.sector) || categories[0]?.id;
     if (!catId) catId = categories[0]?.id;
 
-    // Real photo selection
-    const imageList = REAL_IMAGE_LIBRARY[item.sector] || REAL_IMAGE_LIBRARY['markets'];
-    const chosenImage = imageList[Math.floor(Math.random() * imageList.length)];
+    // Real photo selection (deduplicated against existing articles)
+    const chosenImage = pickUniqueImage(item.sector, usedImages);
 
     const title = sanitizeEditorialText(item.topic);
-    const slug = generateSlug(title);
+    const slug = generateSlug(title, existingSlugs);
     const subtitle = sanitizeEditorialText(item.focus);
     const summary = sanitizeEditorialText(
       `${item.focus} Institutional market desks and corporate executives report strategic positioning changes as macroeconomic indicators reflect structural adjustments.`
     );
+    const seoTitle = title.slice(0, 70);
+    const seoDescription = summary.slice(0, 160);
 
     // Wall Street Journal / Financial Times editorial layout (No informalities, zero emojis)
     const contentHtml = `
@@ -281,6 +476,8 @@ export async function runAIEditorialAgent(options: {
         title,
         subtitle,
         summary,
+        seoTitle,
+        seoDescription,
         contentHtml,
         categoryId: catId,
         featuredImage: chosenImage.url,

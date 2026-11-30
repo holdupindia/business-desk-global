@@ -40,17 +40,18 @@ async function main() {
   const superAdmin = await prisma.user.upsert({
     where: { email: 'holdupindia@gmail.com' },
     update: {
-      name: 'Super Admin',
+      name: 'Business Desk Global',
       passwordHash,
       role: Role.SUPER_ADMIN,
+      bio: '',
       isActive: true,
     },
     create: {
       email: 'holdupindia@gmail.com',
-      name: 'Super Admin',
+      name: 'Business Desk Global',
       passwordHash,
       role: Role.SUPER_ADMIN,
-      bio: 'Administrator at Business Desk Global.',
+      bio: '',
       isActive: true,
     },
   });
