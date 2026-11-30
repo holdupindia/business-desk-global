@@ -148,25 +148,25 @@ export default async function HomePage() {
         {/* Secondary Stories & Market/Subscribe aligned underneath */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Secondary 3 Stacked Stories */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-3.5">
+          <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3.5">
             {secondaryStories.map((story) => (
               <Link
                 key={story.id}
                 href={`/news/${story.slug}`}
-                className="group flex gap-3.5 sm:gap-4 items-center p-3 rounded-2xl bg-white border border-neutral-200/80 hover:border-purple-200 hover:shadow-sm transition-all duration-300"
+                className="group flex gap-3.5 sm:gap-4 items-center p-3 rounded-2xl bg-white border border-neutral-200/80 hover:border-purple-200 hover:shadow-sm transition-all duration-300 min-w-0"
               >
                 {story.featuredImage && (
-                  <div className="relative w-28 sm:w-36 aspect-video shrink-0 rounded-xl overflow-hidden bg-neutral-100">
+                  <div className="relative w-24 sm:w-36 aspect-video shrink-0 rounded-xl overflow-hidden bg-neutral-100">
                     <Image
                       src={story.featuredImage}
                       alt={story.title}
                       fill
-                      sizes="(max-width: 640px) 112px, 144px"
+                      sizes="(max-width: 640px) 96px, 144px"
                       className="object-cover group-hover:scale-105 transition duration-300"
                     />
                   </div>
                 )}
-                <div className="flex-1 space-y-1">
+                <div className="flex-1 min-w-0 space-y-1">
                   <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block">
                     {story.category.name}
                   </span>
@@ -183,7 +183,7 @@ export default async function HomePage() {
           </div>
 
           {/* Market Snapshot & Newsletter Banner aligned side-by-side on desktop */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
+          <div className="lg:col-span-7 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
             {/* Market Snapshot Live Automated Widget */}
             <MarketSnapshotWidget />
 

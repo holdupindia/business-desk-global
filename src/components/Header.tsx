@@ -67,12 +67,12 @@ export default function Header({ categories, regions }: HeaderProps) {
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         {/* Main Masthead Bar */}
-        <div className="h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div className="h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo and Tagline */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 min-w-0">
             <Link
               href="/"
-              className="relative inline-flex items-center select-none group whitespace-nowrap font-anton text-[25px] sm:text-[38px] tracking-[0.03em] uppercase leading-none"
+              className="relative inline-flex items-center select-none group whitespace-nowrap font-anton text-[20px] sm:text-[38px] tracking-[0.03em] uppercase leading-none"
             >
               <span className="sr-only">{FULL_BRAND}</span>
               {/* Invisible sizer to prevent layout shift during typewriter animation */}
@@ -80,7 +80,7 @@ export default function Header({ categories, regions }: HeaderProps) {
                 <span>{BRAND_PREFIX}</span>
                 <span>{BRAND_SUFFIX}</span>
                 <svg
-                  className="h-[28px] sm:h-[42px] w-[14px] sm:w-[20px] shrink-0 inline-block ml-0.5"
+                  className="h-[22px] sm:h-[42px] w-[11px] sm:w-[20px] shrink-0 inline-block ml-0.5"
                   viewBox="4 2 15 32"
                   fill="currentColor"
                 >
@@ -98,7 +98,7 @@ export default function Header({ categories, regions }: HeaderProps) {
                   </span>
                 )}
                 <svg
-                  className="h-[28px] sm:h-[42px] w-[14px] sm:w-[20px] shrink-0 text-[#70007A] inline-block ml-0.5 animate-cursor-blink"
+                  className="h-[22px] sm:h-[42px] w-[11px] sm:w-[20px] shrink-0 text-[#70007A] inline-block ml-0.5 animate-cursor-blink"
                   viewBox="4 2 15 32"
                   fill="currentColor"
                 >
@@ -116,7 +116,7 @@ export default function Header({ categories, regions }: HeaderProps) {
           </div>
 
           {/* Right Action Icons & Subscribe */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="flex items-center space-x-1 sm:space-x-4 shrink-0">
             <Link
               href="/search"
               aria-label="Search"
