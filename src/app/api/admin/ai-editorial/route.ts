@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { runAIEditorialAgent } from '@/lib/ai-editorial-agent';
+import { runAIEditorialAgent, researchTrendingTopics } from '@/lib/ai-editorial-agent';
 import { getSession, canPublish } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 
@@ -16,8 +16,37 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json().catch(() => ({}));
-    const count = typeof body.count === 'number' ? Math.min(Math.max(body.count, 1), 5) : 1;
+
+    if (body.action === 'research') {
+      const topicCount = typeof body.count === 'number' ? Math.min(Math.max(body.count, 3), 10) : 6;
+      const topics = await researchTrendingTopics(topicCount);
+      return NextResponse.json({ success: true, topics });
+    }
+
     const publishDirectly = body.publishDirectly !== false; // defaults to true
+    const selectedTopics = Array.isArray(body.selectedTopics) ? body.selectedTopics : null;
+
+    if (selectedTopics && selectedTopics.length > 0) {
+      const allStories = [];
+      for (const item of selectedTopics.slice(0, 5)) {
+        const stories = await runAIEditorialAgent({
+          count: 1,
+          publishDirectly,
+          categorySlug: item.categorySlug,
+          topic: item.topic,
+        });
+        allStories.push(...stories);
+      }
+      return NextResponse.json({
+        success: true,
+        message: `AI Editorial Agent successfully researched, drafted, and ${
+          publishDirectly ? 'published live' : 'saved to review queue'
+        } ${allStories.length} story(ies).`,
+        stories: allStories,
+      });
+    }
+
+    const count = typeof body.count === 'number' ? Math.min(Math.max(body.count, 1), 5) : 1;
 
     const generatedStories = await runAIEditorialAgent({
       count,

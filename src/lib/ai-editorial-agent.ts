@@ -28,6 +28,26 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
       caption: 'Traders monitoring macroeconomic movements on Wall Street',
       credit: 'Bloomberg Intelligence',
     },
+    {
+      url: 'https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Global equity candlestick charts and institutional order flow',
+      credit: 'MarketWatch',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Equity index performance and derivatives trading desk',
+      credit: 'Financial Times',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1560221328-12fe60f83ab8?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Stock exchange floor and real-time market liquidity',
+      credit: 'Associated Press',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Digital asset markets and institutional capital allocation',
+      credit: 'Bloomberg',
+    },
   ],
   business: [
     {
@@ -38,6 +58,26 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
     {
       url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
       caption: 'Corporate enterprise governance and strategic boardroom deliberations',
+      credit: 'Associated Press',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Executive leadership team reviewing quarterly expansion strategy',
+      credit: 'Reuters',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Modern global corporate office and enterprise operations hub',
+      credit: 'Bloomberg',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+      caption: 'M&A advisory analysis and corporate financial planning',
+      credit: 'Financial Times',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Cross-border enterprise collaboration and management briefing',
       credit: 'Associated Press',
     },
   ],
@@ -52,6 +92,26 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
       caption: 'Enterprise cloud datacenter infrastructure rack cabling',
       credit: 'Unsplash Pro / Tech Wire',
     },
+    {
+      url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Generative artificial intelligence and neural compute systems',
+      credit: 'Tech Wire',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Enterprise cybersecurity operations and zero-trust network architecture',
+      credit: 'Reuters Tech',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Global fiber-optic connectivity and cloud edge infrastructure',
+      credit: 'Bloomberg Tech',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Next-generation enterprise software and developer platforms',
+      credit: 'Associated Press',
+    },
   ],
   economy: [
     {
@@ -63,6 +123,21 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
       url: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=1200&q=80',
       caption: 'Federal Reserve building facade and economic policy forum',
       credit: 'Reuters / Washington Bureau',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Macroeconomic fiscal policy and inflation data analysis',
+      credit: 'Financial Times',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Global currency reserves and sovereign wealth allocation',
+      credit: 'Associated Press',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1200&q=80',
+      caption: 'International trade corridors and urban economic activity',
+      credit: 'Reuters',
     },
   ],
   energy: [
@@ -76,6 +151,21 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
       caption: 'Commercial solar installations powering industrial manufacturing',
       credit: 'Associated Press',
     },
+    {
+      url: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Photovoltaic solar array supporting clean grid transition',
+      credit: 'Reuters Energy',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80',
+      caption: 'High-voltage power transmission lines and grid modernization',
+      credit: 'Bloomberg',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Offshore wind turbines and European energy transition',
+      credit: 'Clean Energy Wire',
+    },
   ],
   industry: [
     {
@@ -87,6 +177,21 @@ const REAL_IMAGE_LIBRARY: Record<string, Array<{ url: string; caption: string; c
       url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
       caption: 'Precision robotic assembly line in modern automotive gigafactory',
       credit: 'Nikkei Asia',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Automated industrial manufacturing and smart factory robotics',
+      credit: 'Reuters',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Global maritime shipping port and container logistics',
+      credit: 'Financial Times',
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Heavy industrial steel fabrication and infrastructure buildout',
+      credit: 'Associated Press',
     },
   ],
   leadership: [
@@ -224,10 +329,58 @@ function pickUniqueImage(sector: string, usedImages: Set<string>) {
   return fallback;
 }
 
+export interface TrendingTopic {
+  topic: string;
+  categorySlug: string;
+  trendScore: number;
+  trendLevel: 'Hot' | 'Rising' | 'Steady';
+  reason: string;
+}
+
+export async function researchTrendingTopics(count = 6): Promise<TrendingTopic[]> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is not configured.');
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+  const categories = await prisma.category.findMany({ select: { slug: true, name: true } });
+  const allowedSlugs = categories.map((c) => c.slug).join(', ') || 'markets, business, technology, economy, energy, industry';
+
+  const prompt = `You are a senior business & financial news editor. Use Google Search to find ${count} currently trending, high-impact global business, markets, economy, technology, or energy news topics right now.
+For each topic, evaluate how trendy it is with a trendScore (1-100) and trendLevel ("Hot" for 85-100, "Rising" for 65-84, "Steady" for <65).
+Return ONLY a valid JSON array of ${count} objects with these exact keys:
+- "topic": string (concise, specific news topic/headline angle)
+- "categorySlug": string (one of: ${allowedSlugs})
+- "trendScore": number (integer 1-100)
+- "trendLevel": "Hot" | "Rising" | "Steady"
+- "reason": string (1 short sentence explaining why this is trending right now)`;
+
+  const response = await ai.models.generateContent({
+    model: 'gemini-3.8-flash',
+    contents: prompt,
+    config: {
+      tools: [{ googleSearch: {} }],
+    },
+  });
+
+  const rawText = (response.text || '').trim();
+  const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+  if (!jsonMatch) {
+    throw new Error('Failed to parse trending topics from AI response.');
+  }
+
+  const parsed = JSON.parse(jsonMatch[0]) as TrendingTopic[];
+  return parsed
+    .slice(0, count)
+    .sort((a, b) => (b.trendScore || 0) - (a.trendScore || 0));
+}
+
 export async function runAIEditorialAgent(options: {
   publishDirectly?: boolean;
   count?: number;
   categorySlug?: string;
+  topic?: string;
 }): Promise<GeneratedStoryResult[]> {
   const count = options.count || 1;
   const publishDirectly = options.publishDirectly ?? true;
