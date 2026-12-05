@@ -6,6 +6,9 @@ schemaVersion: "v1"
 buildConfig:
   nodeVersion: "20"
 
+runConfig:
+  memoryMiB: 1024
+
 # Environmental variables & secrets for production on Google Cloud
 env:
   - variable: NODE_ENV
