@@ -17,8 +17,8 @@ env:
   # Managed Google Cloud Secrets:
   # - variable: DATABASE_URL
   #   secret: BDG_DATABASE_URL
-  # - variable: GEMINI_API_KEY
-  #   secret: GEMINI_API_KEY
+  - variable: GEMINI_API_KEY
+    secret: Gemini_API_Key
   # - variable: CRON_SECRET
   #   secret: BDG_CRON_SECRET
   # - variable: SESSION_SECRET
