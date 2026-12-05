@@ -18,7 +18,7 @@ export default function GlobalError({
     <html>
       <body className="min-h-screen bg-[#fcfcfc] text-[#1c1917] flex items-center justify-center p-4 font-sans">
         <div className="max-w-md w-full bg-white border border-neutral-200 p-8 rounded-xl shadow-sm text-center space-y-4">
-          <span className="text-xs font-bold uppercase text-[#70007A] tracking-wider">
+          <span className="text-xs font-bold uppercase text-[#800974] tracking-wider">
             System Notice
           </span>
           <h2 className="text-2xl font-anton uppercase tracking-tight text-neutral-900">
@@ -30,7 +30,7 @@ export default function GlobalError({
           <div className="flex items-center justify-center gap-3 pt-2">
             <button
               onClick={() => reset()}
-              className="bg-[#70007A] hover:bg-[#590061] text-white font-bold px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider transition shadow-sm"
+              className="bg-[#800974] hover:bg-[#590061] text-white font-bold px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider transition shadow-sm"
             >
               Try Again
             </button>

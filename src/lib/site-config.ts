@@ -16,7 +16,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   tagline: 'Global Business News, Markets & Insights',
   defaultEdition: 'Global Edition',
   contactEmail: 'contact@businessdesk.global',
-  primaryColor: '#70007A', // Signature Purple / Magenta accent
+  primaryColor: '#800974', // Signature Purple / Magenta accent
   accentColor: '#0f172a',
   logoText: 'Business Desk Global',
 };

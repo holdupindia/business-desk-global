@@ -59,14 +59,14 @@ export default async function SearchPage({ searchParams }: Props) {
             name="q"
             defaultValue={q}
             placeholder="Search companies, ticker symbols, topics or keywords..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm border border-neutral-300 rounded-xl focus:outline-none focus:border-[#70007A] focus:ring-1 focus:ring-[#70007A]"
+            className="w-full pl-10 pr-4 py-2.5 text-sm border border-neutral-300 rounded-xl focus:outline-none focus:border-[#800974] focus:ring-1 focus:ring-[#800974]"
           />
         </div>
 
         <select
           name="category"
           defaultValue={category}
-          className="border border-neutral-300 px-4 py-2.5 text-sm rounded-xl bg-white text-neutral-700 focus:outline-none focus:border-[#70007A]"
+          className="border border-neutral-300 px-4 py-2.5 text-sm rounded-xl bg-white text-neutral-700 focus:outline-none focus:border-[#800974]"
         >
           <option value="">All Categories</option>
           {categories.map((c) => (
@@ -78,7 +78,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
         <button
           type="submit"
-          className="bg-[#70007A] hover:bg-[#590061] text-white font-bold px-6 py-2.5 text-sm rounded-xl transition shadow-xs"
+          className="bg-[#800974] hover:bg-[#590061] text-white font-bold px-6 py-2.5 text-sm rounded-xl transition shadow-xs"
         >
           Search
         </button>
@@ -118,11 +118,11 @@ export default async function SearchPage({ searchParams }: Props) {
                     )}
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#70007A] block mb-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#800974] block mb-1">
                           {art.category.name}
                         </span>
                         <Link href={`/news/${art.slug}`}>
-                          <h3 className="text-base font-bold text-neutral-900 group-hover:text-[#70007A] transition leading-snug">
+                          <h3 className="text-base font-bold text-neutral-900 group-hover:text-[#800974] transition leading-snug">
                             {art.title}
                           </h3>
                         </Link>

@@ -36,20 +36,20 @@ export default function HeaderNav({
   ];
 
   return (
-    <nav className="w-full bg-[#70007A] text-white shadow-sm border-t border-purple-800/40">
+    <nav className="w-full bg-[#800974] text-white shadow-sm border-t border-purple-800/40">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         {/* Desktop Horizontal Navigation */}
-        <div className="hidden md:flex items-center space-x-1 lg:space-x-2 overflow-x-auto no-scrollbar py-1.5 text-[13.5px] font-medium tracking-wide">
+        <div className="hidden md:flex items-center space-x-5 lg:space-x-7 overflow-x-auto no-scrollbar py-2.5 text-[13.5px] tracking-wide">
           {defaultNavOrder.map((item) => {
             const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.name}
                 href={item.href}
-                className={`px-3.5 py-1.5 rounded transition-all duration-150 whitespace-nowrap ${
+                className={`transition-colors duration-150 whitespace-nowrap ${
                   isActive
-                    ? 'bg-white/20 text-white font-bold shadow-xs'
-                    : 'text-purple-100/90 hover:text-white hover:bg-white/10'
+                    ? 'text-white font-bold'
+                    : 'text-white/65 hover:text-white font-medium'
                 }`}
               >
                 {item.name}
@@ -59,17 +59,17 @@ export default function HeaderNav({
         </div>
 
         {/* Mobile Horizontal Scrollable Categories */}
-        <div className="md:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2 text-[13px]">
+        <div className="md:hidden flex items-center space-x-4 overflow-x-auto no-scrollbar py-2.5 text-[13px]">
           {defaultNavOrder.map((item) => {
             const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.name}
                 href={item.href}
-                className={`px-3 py-1 rounded transition whitespace-nowrap text-xs font-semibold ${
+                className={`transition-colors whitespace-nowrap text-xs ${
                   isActive
-                    ? 'bg-white/25 text-white'
-                    : 'text-purple-100/80 hover:text-white hover:bg-white/10'
+                    ? 'text-white font-bold'
+                    : 'text-white/65 hover:text-white font-medium'
                 }`}
               >
                 {item.name}

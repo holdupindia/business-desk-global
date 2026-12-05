@@ -54,7 +54,7 @@ export default function BookmarkButton({ article }: { article: SavedArticleItem 
       type="button"
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
         isSaved
-          ? 'bg-[#70007A] text-white shadow-xs'
+          ? 'bg-[#800974] text-white shadow-xs'
           : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
       }`}
       aria-label={isSaved ? 'Remove from saved' : 'Save article'}

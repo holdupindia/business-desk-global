@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Anton } from 'next/font/google';
+import { Inter, Anton, Source_Serif_4, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { getSiteSettings } from '@/lib/site-config';
 
@@ -13,6 +13,18 @@ const anton = Anton({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-anton',
+  display: 'swap',
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-display-serif',
   display: 'swap',
 });
 
@@ -91,7 +103,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${anton.variable}`}
+      className={`${inter.variable} ${anton.variable} ${sourceSerif.variable} ${playfairDisplay.variable}`}
     >
       <body className="antialiased min-h-screen font-sans bg-white text-neutral-900">
         <script

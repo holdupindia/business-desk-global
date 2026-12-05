@@ -25,7 +25,7 @@ export default async function UsersAdminPage() {
   return (
     <div className="space-y-6">
       <div className="border-b border-neutral-300 pb-3">
-        <span className="text-xs uppercase font-bold text-[#70007A] tracking-wider">
+        <span className="text-xs uppercase font-bold text-[#800974] tracking-wider">
           Security & Staff Directory
         </span>
         <h1 className="font-editorial-serif text-2xl sm:text-3xl font-black text-neutral-900">

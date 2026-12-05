@@ -47,7 +47,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Rec
   return (
     <form onSubmit={handleSave} className="bg-white p-6 border border-neutral-300 rounded-xs shadow-xs space-y-5 max-w-3xl">
       {error && (
-        <div className="bg-purple-50 border-l-4 border-[#70007A] p-3 text-xs text-purple-950 font-bold flex items-center gap-2">
+        <div className="bg-purple-50 border-l-4 border-[#800974] p-3 text-xs text-purple-950 font-bold flex items-center gap-2">
           <AlertTriangle size={16} />
           <span>{error}</span>
         </div>
@@ -68,7 +68,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Rec
           required
           value={formData.publicationName}
           onChange={(e) => setFormData({ ...formData, publicationName: e.target.value })}
-          className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 font-bold focus:outline-none focus:border-[#70007A]"
+          className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 font-bold focus:outline-none focus:border-[#800974]"
         />
       </div>
 
@@ -81,7 +81,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Rec
           required
           value={formData.tagline}
           onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
-          className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:border-[#70007A]"
+          className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:border-[#800974]"
         />
       </div>
 
@@ -94,7 +94,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Rec
             type="text"
             value={formData.defaultEdition}
             onChange={(e) => setFormData({ ...formData, defaultEdition: e.target.value })}
-            className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:border-[#70007A]"
+            className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:border-[#800974]"
           />
         </div>
 
@@ -107,7 +107,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Rec
             required
             value={formData.contactEmail}
             onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-            className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:border-[#70007A]"
+            className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:border-[#800974]"
           />
         </div>
       </div>
@@ -116,7 +116,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Rec
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 bg-[#70007A] hover:bg-[#590061] text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xs transition shadow-xs disabled:opacity-50"
+          className="inline-flex items-center gap-2 bg-[#800974] hover:bg-[#590061] text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xs transition shadow-xs disabled:opacity-50"
         >
           <Save size={14} />
           <span>{saving ? 'Saving...' : 'Update Settings'}</span>

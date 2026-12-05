@@ -63,7 +63,7 @@ export default async function Footer() {
             <div className="pt-2">
               <Link
                 href="/subscribe"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#70007A] hover:bg-[#860092] text-white text-xs font-bold rounded-lg transition shadow-xs"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#800974] hover:bg-[#860092] text-white text-xs font-bold rounded-lg transition shadow-xs"
               >
                 <span>Subscribe to Intelligence Brief</span>
                 <ArrowRight size={14} />

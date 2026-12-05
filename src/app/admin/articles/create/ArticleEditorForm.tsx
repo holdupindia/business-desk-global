@@ -158,8 +158,8 @@ export default function ArticleEditorForm({
   return (
     <div className="space-y-6">
       {error && (
-        <div className="bg-purple-50 border-l-4 border-[#70007A] p-4 text-xs text-purple-950 font-bold flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-[#70007A] shrink-0" />
+        <div className="bg-purple-50 border-l-4 border-[#800974] p-4 text-xs text-purple-950 font-bold flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-[#800974] shrink-0" />
           <span>{error}</span>
         </div>
       )}
@@ -180,7 +180,7 @@ export default function ArticleEditorForm({
               <h3 className="font-sans font-bold text-sm font-bold text-neutral-900 uppercase">
                 Cover Image
               </h3>
-              <Sparkles size={14} className="text-[#70007A]" />
+              <Sparkles size={14} className="text-[#800974]" />
             </div>
 
             <CoverImageUploader
@@ -198,7 +198,7 @@ export default function ArticleEditorForm({
                   value={formData.imageCaption || ''}
                   onChange={(e) => setFormData({ ...formData, imageCaption: e.target.value })}
                   placeholder="Describe photo context..."
-                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#70007A]"
+                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#800974]"
                 />
               </div>
 
@@ -211,7 +211,7 @@ export default function ArticleEditorForm({
                   value={formData.imageCredit || ''}
                   onChange={(e) => setFormData({ ...formData, imageCredit: e.target.value })}
                   placeholder="e.g. Reuters / Financial Times / Staff"
-                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#70007A]"
+                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#800974]"
                 />
               </div>
             </div>
@@ -234,7 +234,7 @@ export default function ArticleEditorForm({
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="Enter an impactful business headline..."
-                className="w-full border border-neutral-300 rounded-xs px-3.5 py-2.5 text-lg font-sans font-bold font-bold text-neutral-900 focus:outline-none focus:border-[#70007A]"
+                className="w-full border border-neutral-300 rounded-xs px-3.5 py-2.5 text-lg font-sans font-bold font-bold text-neutral-900 focus:outline-none focus:border-[#800974]"
               />
             </div>
 
@@ -248,7 +248,7 @@ export default function ArticleEditorForm({
                 value={formData.subtitle || ''}
                 onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
                 placeholder="Context or secondary summary..."
-                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:border-[#70007A]"
+                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:border-[#800974]"
               />
             </div>
 
@@ -263,7 +263,7 @@ export default function ArticleEditorForm({
                 value={formData.summary}
                 onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                 placeholder="Core thesis of the reporting..."
-                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:border-[#70007A]"
+                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:border-[#800974]"
               />
             </div>
 
@@ -271,7 +271,7 @@ export default function ArticleEditorForm({
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-bold uppercase tracking-wider text-neutral-800 flex items-center gap-1.5">
-                  <FileText size={14} className="text-[#70007A]" />
+                  <FileText size={14} className="text-[#800974]" />
                   <span>Article Body</span>
                 </label>
                 <div className="flex items-center gap-3 text-[11px] text-neutral-500 font-medium">
@@ -300,7 +300,7 @@ export default function ArticleEditorForm({
                 value={formData.tags || ''}
                 onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
                 placeholder="Markets, AI, Fed, Inflation, Technology"
-                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-xs text-neutral-800 focus:outline-none focus:border-[#70007A]"
+                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-xs text-neutral-800 focus:outline-none focus:border-[#800974]"
               />
             </div>
           </div>
@@ -308,7 +308,7 @@ export default function ArticleEditorForm({
           {/* Editorial Notes & Revision Feedback */}
           <div className="bg-white p-5 border border-neutral-300 rounded-xs shadow-xs space-y-3">
             <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 border-b border-neutral-200 pb-2">
-              <MessageSquare size={16} className="text-[#70007A]" />
+              <MessageSquare size={16} className="text-[#800974]" />
               <span className="font-sans font-bold">Internal Copy-Edit Notes & Revision History</span>
             </div>
 
@@ -333,7 +333,7 @@ export default function ArticleEditorForm({
               value={formData.editorialComment}
               onChange={(e) => setFormData({ ...formData, editorialComment: e.target.value })}
               placeholder="Write internal copy-editing feedback or revision requests..."
-              className="w-full border border-neutral-300 rounded-xs p-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#70007A]"
+              className="w-full border border-neutral-300 rounded-xs p-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#800974]"
             />
           </div>
         </div>
@@ -346,7 +346,7 @@ export default function ArticleEditorForm({
               <h3 className="font-sans font-bold text-sm font-bold text-neutral-900 uppercase">
                 Cover Image
               </h3>
-              <Sparkles size={14} className="text-[#70007A]" />
+              <Sparkles size={14} className="text-[#800974]" />
             </div>
 
             <CoverImageUploader
@@ -364,7 +364,7 @@ export default function ArticleEditorForm({
                   value={formData.imageCaption || ''}
                   onChange={(e) => setFormData({ ...formData, imageCaption: e.target.value })}
                   placeholder="Describe photo context..."
-                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#70007A]"
+                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#800974]"
                 />
               </div>
 
@@ -377,7 +377,7 @@ export default function ArticleEditorForm({
                   value={formData.imageCredit || ''}
                   onChange={(e) => setFormData({ ...formData, imageCredit: e.target.value })}
                   placeholder="e.g. Reuters / Financial Times / Staff"
-                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#70007A]"
+                  className="w-full border border-neutral-300 rounded-xs px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#800974]"
                 />
               </div>
             </div>
@@ -385,7 +385,7 @@ export default function ArticleEditorForm({
 
           {/* Publishing State Machine */}
           <div className="bg-white p-5 border border-neutral-300 rounded-xs shadow-xs space-y-3">
-            <h3 className="font-sans font-bold text-sm font-bold text-neutral-900 uppercase pb-2 border-b-2 border-[#70007A]">
+            <h3 className="font-sans font-bold text-sm font-bold text-neutral-900 uppercase pb-2 border-b-2 border-[#800974]">
               Publishing Status Controls
             </h3>
 
@@ -442,7 +442,7 @@ export default function ArticleEditorForm({
                 type="button"
                 disabled={saving}
                 onClick={() => handleSubmit('PUBLISHED')}
-                className="w-full flex items-center justify-center gap-1.5 bg-[#70007A] hover:bg-[#590061] text-white font-bold py-2.5 px-3 rounded-xs text-xs uppercase tracking-wider transition shadow-xs disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-1.5 bg-[#800974] hover:bg-[#590061] text-white font-bold py-2.5 px-3 rounded-xs text-xs uppercase tracking-wider transition shadow-xs disabled:opacity-50"
               >
                 <Globe size={14} />
                 <span>{saving ? 'Publishing...' : 'Publish Live to Portal'}</span>
@@ -465,7 +465,7 @@ export default function ArticleEditorForm({
           {/* Desk Taxonomy */}
           <div className="bg-white p-5 border border-neutral-300 rounded-xs shadow-xs space-y-4">
             <h3 className="font-sans font-bold text-sm font-bold text-neutral-900 uppercase pb-2 border-b-2 border-neutral-800 flex items-center gap-1.5">
-              <Folder size={14} className="text-[#70007A]" />
+              <Folder size={14} className="text-[#800974]" />
               <span>Desk Category & Beat</span>
             </h3>
 
@@ -476,7 +476,7 @@ export default function ArticleEditorForm({
               <select
                 value={formData.categoryId}
                 onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
-                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-xs bg-white text-neutral-800 focus:outline-none focus:border-[#70007A]"
+                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-xs bg-white text-neutral-800 focus:outline-none focus:border-[#800974]"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -493,7 +493,7 @@ export default function ArticleEditorForm({
               <select
                 value={formData.regionId || ''}
                 onChange={(e) => setFormData({ ...formData, regionId: e.target.value || '' })}
-                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-xs bg-white text-neutral-800 focus:outline-none focus:border-[#70007A]"
+                className="w-full border border-neutral-300 rounded-xs px-3 py-2 text-xs bg-white text-neutral-800 focus:outline-none focus:border-[#800974]"
               >
                 <option value="">Global Edition (All Regions)</option>
                 {regions.map((r) => (
@@ -516,7 +516,7 @@ export default function ArticleEditorForm({
                 type="checkbox"
                 checked={formData.isLeadStory}
                 onChange={(e) => setFormData({ ...formData, isLeadStory: e.target.checked })}
-                className="rounded-xs text-[#70007A] focus:ring-[#70007A]"
+                className="rounded-xs text-[#800974] focus:ring-[#800974]"
               />
               <span>Pin as Homepage Lead Story</span>
             </label>
@@ -526,9 +526,9 @@ export default function ArticleEditorForm({
                 type="checkbox"
                 checked={formData.isBreaking}
                 onChange={(e) => setFormData({ ...formData, isBreaking: e.target.checked })}
-                className="rounded-xs text-[#70007A] focus:ring-[#70007A]"
+                className="rounded-xs text-[#800974] focus:ring-[#800974]"
               />
-              <span className="text-[#70007A]">Breaking News Live Ticker Alert</span>
+              <span className="text-[#800974]">Breaking News Live Ticker Alert</span>
             </label>
           </div>
         </div>

@@ -10,7 +10,7 @@ export default async function CreateArticlePage() {
   return (
     <div className="w-full space-y-6">
       <div className="bg-white p-6 border border-neutral-200/90 rounded-2xl shadow-2xs">
-        <span className="text-[11px] uppercase font-bold text-[#70007A] tracking-wider">
+        <span className="text-[11px] uppercase font-bold text-[#800974] tracking-wider">
           Story Composition &amp; Copy-Editing
         </span>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 mt-0.5 tracking-tight">

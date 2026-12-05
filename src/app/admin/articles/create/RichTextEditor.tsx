@@ -199,7 +199,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
           type="button"
           onClick={setLink}
           className={`p-1.5 rounded-xs hover:bg-neutral-200 transition ${
-            editor.isActive('link') ? 'bg-neutral-300 text-[#70007A]' : ''
+            editor.isActive('link') ? 'bg-neutral-300 text-[#800974]' : ''
           }`}
           title="Insert Link"
         >

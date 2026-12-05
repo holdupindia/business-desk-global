@@ -153,7 +153,7 @@ export default function DeskAssignmentManager({
               type="checkbox"
               checked={canApprove}
               onChange={(e) => setCanApprove(e.target.checked)}
-              className="rounded-xs text-[#70007A] focus:ring-red-800"
+              className="rounded-xs text-[#800974] focus:ring-red-800"
             />
             <span>Permission to approve articles</span>
           </label>
@@ -163,7 +163,7 @@ export default function DeskAssignmentManager({
               type="checkbox"
               checked={canPublish}
               onChange={(e) => setCanPublish(e.target.checked)}
-              className="rounded-xs text-[#70007A] focus:ring-red-800"
+              className="rounded-xs text-[#800974] focus:ring-red-800"
             />
             <span>Permission to publish live</span>
           </label>

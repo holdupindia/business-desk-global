@@ -88,11 +88,11 @@ export default async function CategoryPage({ params }: Props) {
               )}
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block mb-1.5">
+                  <span className="text-[11px] font-bold text-[#800974] uppercase tracking-wider block mb-1.5">
                     {category.name}
                   </span>
                   <Link href={`/news/${art.slug}`}>
-                    <h2 className="text-base font-bold text-neutral-900 group-hover:text-[#70007A] transition leading-snug">
+                    <h2 className="text-base font-bold text-neutral-900 group-hover:text-[#800974] transition leading-snug">
                       {art.title}
                     </h2>
                   </Link>

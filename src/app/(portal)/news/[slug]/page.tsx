@@ -6,6 +6,7 @@ import prisma from '@/lib/prisma';
 import { getSiteSettings } from '@/lib/site-config';
 import { Clock, ArrowRight } from 'lucide-react';
 import BookmarkButton from '@/components/BookmarkButton';
+import ShareButtons from '@/components/ShareButtons';
 
 export const revalidate = 60;
 
@@ -25,25 +26,37 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const settings = await getSiteSettings();
+  const ogTitle = article.seoTitle || article.title;
+  const ogDescription =
+    article.seoDescription || article.summary || article.subtitle || settings.tagline;
+  const ogImage = article.featuredImage || '/b-icon.png';
 
   return {
-    title: article.seoTitle || article.title,
-    description: article.seoDescription || article.summary,
+    title: ogTitle,
+    description: ogDescription,
     openGraph: {
-      title: article.title,
-      description: article.summary,
+      title: ogTitle,
+      description: ogDescription,
+      url: `/news/${article.slug}`,
       type: 'article',
       locale: 'en_US',
       siteName: settings.publicationName,
       publishedTime: article.publishedAt?.toISOString(),
       authors: [article.author.name],
-      images: article.featuredImage ? [{ url: article.featuredImage }] : [],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.title,
-      description: article.summary,
-      images: article.featuredImage ? [article.featuredImage] : [],
+      title: ogTitle,
+      description: ogDescription,
+      images: [ogImage],
     },
     alternates: {
       canonical: article.canonicalUrl || `${process.env.NEXT_PUBLIC_APP_URL || ''}/news/${article.slug}`,
@@ -170,12 +183,12 @@ export default async function ArticleDetailPage({ params }: Props) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Article Body */}
-        <article className="lg:col-span-8 min-w-0 px-5 sm:bg-white sm:border sm:border-neutral-200/90 sm:rounded-2xl sm:p-10 sm:shadow-2xs">
+        <article className="lg:col-span-8 min-w-0 pt-4 px-5 sm:bg-white sm:border sm:border-neutral-200/90 sm:rounded-2xl sm:p-10 sm:pt-12 sm:shadow-2xs">
           {/* Breadcrumbs & Category Badge */}
           <div className="flex items-center justify-between mb-4">
             <Link
               href={`/category/${article.category.slug}`}
-              className="inline-block px-3 py-1 text-xs font-bold text-white bg-[#70007A] rounded-md tracking-wide uppercase"
+              className="inline-block px-3 py-1 text-xs font-bold text-white bg-[#800974] rounded-md tracking-wide uppercase"
             >
               {article.category.name}
             </Link>
@@ -216,6 +229,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                     }).format(new Date(article.publishedAt))
                   : ''}
               </span>
+              <ShareButtons title={article.title} slug={article.slug} />
               <BookmarkButton
                 article={{
                   id: article.id,
@@ -255,13 +269,13 @@ export default async function ArticleDetailPage({ params }: Props) {
           )}
 
           {/* Lead Summary Callout */}
-          <div className="text-[15px] sm:text-lg font-medium text-neutral-800 leading-relaxed mb-7 bg-neutral-50/90 p-4 sm:p-5 rounded-xl border-l-4 border-[#70007A]">
+          <div className="text-[15px] sm:text-lg font-medium text-neutral-800 leading-relaxed mb-7 bg-neutral-50/90 p-4 sm:p-5 rounded-xl border-l-4 border-[#800974]">
             {article.summary}
           </div>
 
           {/* Article HTML Content */}
           <div
-            className="max-w-none text-neutral-800 text-[16.5px] sm:text-[18px] leading-[1.78] break-words [&>p]:mb-5 [&>p]:leading-[1.78] [&>h2]:text-xl [&>h2]:sm:text-2xl [&>h2]:font-extrabold [&>h2]:text-neutral-900 [&>h2]:mt-8 [&>h2]:mb-3 [&>h3]:text-lg [&>h3]:sm:text-xl [&>h3]:font-bold [&>h3]:text-neutral-900 [&>h3]:mt-7 [&>h3]:mb-3 [&>h3]:leading-snug [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-5 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-5 [&>ol]:space-y-2 [&>blockquote]:border-l-4 [&>blockquote]:border-[#70007A] [&>blockquote]:pl-4 [&>blockquote]:py-3 [&>blockquote]:pr-4 [&>blockquote]:my-6 [&>blockquote]:bg-purple-50/50 [&>blockquote]:rounded-r-lg [&>blockquote]:italic [&>blockquote]:text-neutral-700 [&>a]:text-[#70007A] [&>a]:underline"
+            className="max-w-none text-neutral-800 text-[16.5px] sm:text-[18px] leading-[1.78] break-words [&>p]:mb-5 [&>p]:leading-[1.78] [&>h2]:text-xl [&>h2]:sm:text-2xl [&>h2]:font-extrabold [&>h2]:text-neutral-900 [&>h2]:mt-8 [&>h2]:mb-3 [&>h3]:text-lg [&>h3]:sm:text-xl [&>h3]:font-bold [&>h3]:text-neutral-900 [&>h3]:mt-7 [&>h3]:mb-3 [&>h3]:leading-snug [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-5 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-5 [&>ol]:space-y-2 [&>blockquote]:border-l-4 [&>blockquote]:border-[#800974] [&>blockquote]:pl-4 [&>blockquote]:py-3 [&>blockquote]:pr-4 [&>blockquote]:my-6 [&>blockquote]:bg-purple-50/50 [&>blockquote]:rounded-r-lg [&>blockquote]:italic [&>blockquote]:text-neutral-700 [&>a]:text-[#800974] [&>a]:underline"
             dangerouslySetInnerHTML={{ __html: article.contentHtml }}
           />
         </article>
@@ -279,7 +293,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                 relatedArticles.map((rel) => (
                   <div key={rel.id} className="border-b border-neutral-100 pb-3 last:border-b-0">
                     <Link href={`/news/${rel.slug}`}>
-                      <h4 className="text-sm font-bold text-neutral-900 hover:text-[#70007A] transition leading-snug">
+                      <h4 className="text-sm font-bold text-neutral-900 hover:text-[#800974] transition leading-snug">
                         {rel.title}
                       </h4>
                     </Link>
@@ -300,7 +314,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             </p>
             <Link
               href="/subscribe"
-              className="inline-flex items-center justify-between w-full px-4 py-2.5 bg-[#70007A] hover:bg-[#860092] text-white text-xs font-bold rounded-lg transition"
+              className="inline-flex items-center justify-between w-full px-4 py-2.5 bg-[#800974] hover:bg-[#860092] text-white text-xs font-bold rounded-lg transition"
             >
               <span>Subscribe Free</span>
               <ArrowRight size={14} />

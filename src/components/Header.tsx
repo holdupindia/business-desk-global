@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Search, Menu, X } from 'lucide-react';
 import HeaderNav from './HeaderNav';
 
@@ -16,6 +17,7 @@ const BRAND_SUFFIX = ' Global';
 const FULL_BRAND = BRAND_PREFIX + BRAND_SUFFIX;
 
 export default function Header({ categories, regions }: HeaderProps) {
+  const pathname = usePathname();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [mounted, setMounted] = useState(false);
@@ -43,16 +45,18 @@ export default function Header({ categories, regions }: HeaderProps) {
     let lastScrollY = window.scrollY;
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+      const currentScrollY = Math.max(0, window.scrollY);
       // Show if scrolling up or near top; hide when scrolling down past 60px
       if (currentScrollY <= 60) {
         setVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY - lastScrollY > 5) {
+        lastScrollY = currentScrollY;
+      } else if (currentScrollY - lastScrollY > 5) {
         setVisible(false);
-      } else if (currentScrollY < lastScrollY && lastScrollY - currentScrollY > 5) {
+        lastScrollY = currentScrollY;
+      } else if (lastScrollY - currentScrollY > 5) {
         setVisible(true);
+        lastScrollY = currentScrollY;
       }
-      lastScrollY = currentScrollY;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -72,20 +76,15 @@ export default function Header({ categories, regions }: HeaderProps) {
           <div className="flex items-center gap-6 min-w-0">
             <Link
               href="/"
-              className="relative inline-flex items-center select-none group whitespace-nowrap font-anton text-[23px] sm:text-[38px] tracking-[0.03em] uppercase leading-none"
+              className="relative inline-flex items-center select-none group whitespace-nowrap font-black text-[26px] sm:text-[42px] tracking-tight leading-[1.15] py-1"
+              style={{ fontFamily: 'var(--font-display-serif), Georgia, serif' }}
             >
               <span className="sr-only">{FULL_BRAND}</span>
               {/* Invisible sizer to prevent layout shift during typewriter animation */}
               <span className="invisible inline-flex items-center" aria-hidden="true">
                 <span>{BRAND_PREFIX}</span>
                 <span>{BRAND_SUFFIX}</span>
-                <svg
-                  className="h-[25px] sm:h-[42px] w-[13px] sm:w-[20px] shrink-0 inline-block ml-0.5"
-                  viewBox="4 2 15 32"
-                  fill="currentColor"
-                >
-                  <polygon points="12,2 19,2 11,34 4,34" />
-                </svg>
+                <span className="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ml-1 shrink-0" />
               </span>
               {/* Animated typewriter masthead */}
               <span className="absolute inset-0 inline-flex items-center" aria-hidden="true">
@@ -93,17 +92,11 @@ export default function Header({ categories, regions }: HeaderProps) {
                   {BRAND_PREFIX.slice(0, Math.min(typedCount, BRAND_PREFIX.length))}
                 </span>
                 {typedCount > BRAND_PREFIX.length && (
-                  <span className="text-[#70007A] whitespace-pre">
+                  <span className="text-[#800974] whitespace-pre">
                     {BRAND_SUFFIX.slice(0, typedCount - BRAND_PREFIX.length)}
                   </span>
                 )}
-                <svg
-                  className="h-[25px] sm:h-[42px] w-[13px] sm:w-[20px] shrink-0 text-[#70007A] inline-block ml-0.5 animate-cursor-blink"
-                  viewBox="4 2 15 32"
-                  fill="currentColor"
-                >
-                  <polygon points="12,2 19,2 11,34 4,34" />
-                </svg>
+                <span className="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#800974] ml-1 shrink-0 animate-cursor-blink self-end mb-1.5 sm:mb-2" />
               </span>
             </Link>
 
@@ -120,14 +113,14 @@ export default function Header({ categories, regions }: HeaderProps) {
             <Link
               href="/search"
               aria-label="Search"
-              className="p-2 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition"
+              className="hidden sm:inline-flex p-2 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition"
             >
               <Search size={20} strokeWidth={2.2} />
             </Link>
 
             <Link
               href="/subscribe"
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2 text-xs sm:text-sm font-bold text-white bg-[#70007A] hover:bg-[#590061] transition rounded-md shadow-sm"
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2 text-xs sm:text-sm font-bold text-white bg-[#800974] hover:bg-[#590061] transition rounded-md shadow-sm"
             >
               Subscribe
             </Link>
@@ -149,31 +142,39 @@ export default function Header({ categories, regions }: HeaderProps) {
       <HeaderNav categories={categories} regions={regions} />
 
       {/* Mobile / Global Drawer Menu via React Portal directly into body */}
-      {mounted && mobileDrawerOpen && createPortal(
-        <div className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
+      {mounted && createPortal(
+        <div
+          className={`fixed inset-0 z-[9999] flex justify-end transition-all duration-300 ${
+            mobileDrawerOpen ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
+          }`}
+          aria-hidden={!mobileDrawerOpen}
+        >
           {/* Backdrop click area */}
           <div
-            className="flex-1 h-full cursor-pointer"
+            className={`fixed inset-0 bg-black/50 backdrop-blur-sm cursor-pointer transition-opacity duration-300 ease-out ${
+              mobileDrawerOpen ? 'opacity-100' : 'opacity-0'
+            }`}
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
           />
 
-          <aside className="w-80 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto relative z-[10000]">
+          <aside
+            className={`w-80 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto relative z-[10000] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${
+              mobileDrawerOpen ? 'translate-x-0' : 'translate-x-full'
+            }`}
+          >
             <div>
               {/* Drawer Header */}
-              <div className="flex items-center justify-between p-5 border-b border-neutral-100 bg-[#70007A] text-white">
-                <div className="flex flex-col leading-none">
-                  <span className="font-anton text-lg tracking-tight uppercase leading-[0.9]">
-                    Business Desk
-                  </span>
-                  <span className="font-anton text-sm tracking-tight text-purple-200 uppercase mt-0.5 leading-[0.9]">
-                    Global
-                  </span>
-                </div>
+              <div className="flex items-center justify-between px-5 pt-4 pb-2">
+                <img
+                  src="/b-icon.png"
+                  alt="Business Desk Global"
+                  className="h-8 w-8 object-contain"
+                />
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition"
+                  className="p-2 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition"
                   aria-label="Close menu"
                 >
                   <X size={20} />
@@ -181,27 +182,35 @@ export default function Header({ categories, regions }: HeaderProps) {
               </div>
 
               {/* Navigation Categories */}
-              <div className="p-4 space-y-1">
-                <p className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-                  Sections &amp; Markets
-                </p>
+              <div className="px-4 pb-5 space-y-0.5">
                 <Link
                   href="/"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="block px-3 py-2 text-sm font-semibold text-neutral-800 hover:text-[#70007A] hover:bg-neutral-50 rounded-lg transition"
+                  className={`block px-3 py-2 text-[17px] font-bold rounded-xl transition ${
+                    pathname === '/'
+                      ? 'text-[#800974] bg-[#800974]/8'
+                      : 'text-neutral-900 hover:text-[#800974] hover:bg-neutral-50'
+                  }`}
                 >
                   Home
                 </Link>
-                {categories.map((c) => (
-                  <Link
-                    key={c.id}
-                    href={`/category/${c.slug}`}
-                    onClick={() => setMobileDrawerOpen(false)}
-                    className="block px-3 py-2 text-sm font-semibold text-neutral-800 hover:text-[#70007A] hover:bg-neutral-50 rounded-lg transition"
-                  >
-                    {c.name}
-                  </Link>
-                ))}
+                {categories.map((c) => {
+                  const isActive = pathname.startsWith(`/category/${c.slug}`);
+                  return (
+                    <Link
+                      key={c.id}
+                      href={`/category/${c.slug}`}
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className={`block px-3 py-2 text-[17px] font-bold rounded-xl transition ${
+                        isActive
+                          ? 'text-[#800974] bg-[#800974]/8'
+                          : 'text-neutral-900 hover:text-[#800974] hover:bg-neutral-50'
+                      }`}
+                    >
+                      {c.name}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 
@@ -210,7 +219,7 @@ export default function Header({ categories, regions }: HeaderProps) {
               <Link
                 href="/subscribe"
                 onClick={() => setMobileDrawerOpen(false)}
-                className="block text-center w-full py-2.5 px-4 text-xs font-bold text-white bg-[#70007A] hover:bg-[#590061] rounded-lg shadow-sm transition"
+                className="block text-center w-full py-2.5 px-4 text-xs font-bold text-white bg-[#800974] hover:bg-[#590061] rounded-lg shadow-sm transition"
               >
                 Subscribe Now
               </Link>
@@ -219,7 +228,7 @@ export default function Header({ categories, regions }: HeaderProps) {
                 onClick={() => setMobileDrawerOpen(false)}
                 className="block text-center w-full py-2.5 px-4 text-xs font-semibold text-neutral-700 bg-white border border-neutral-200 hover:bg-neutral-100 rounded-lg transition"
               >
-                Newsroom CMS Desk
+                Newsroom
               </Link>
             </div>
           </aside>

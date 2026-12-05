@@ -73,11 +73,11 @@ export default function AIExtendedAction() {
           onClick={handleGenerateStory}
           disabled={loading}
           type="button"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white hover:bg-neutral-100 text-[#70007A] text-xs font-extrabold rounded-xl transition shadow-xs disabled:opacity-60 cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white hover:bg-neutral-100 text-[#800974] text-xs font-extrabold rounded-xl transition shadow-xs disabled:opacity-60 cursor-pointer"
         >
           {loading ? (
             <>
-              <Loader2 size={14} className="animate-spin text-[#70007A]" />
+              <Loader2 size={14} className="animate-spin text-[#800974]" />
               <span>Researching &amp; Publishing...</span>
             </>
           ) : (

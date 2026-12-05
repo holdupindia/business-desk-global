@@ -56,7 +56,7 @@ export default async function EditionPage({ params }: Props) {
     <div className="space-y-8">
       {/* Edition Header */}
       <div className="border-b border-neutral-200 pb-4">
-        <span className="text-xs uppercase font-bold text-[#70007A] tracking-wider">Regional Hub</span>
+        <span className="text-xs uppercase font-bold text-[#800974] tracking-wider">Regional Hub</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight mt-1">
           {region.name} Edition
         </h1>
@@ -89,11 +89,11 @@ export default async function EditionPage({ params }: Props) {
               )}
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#70007A] block mb-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#800974] block mb-1.5">
                     {art.category.name}
                   </span>
                   <Link href={`/news/${art.slug}`}>
-                    <h2 className="text-base font-bold text-neutral-900 group-hover:text-[#70007A] transition leading-snug">
+                    <h2 className="text-base font-bold text-neutral-900 group-hover:text-[#800974] transition leading-snug">
                       {art.title}
                     </h2>
                   </Link>

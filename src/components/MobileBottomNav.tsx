@@ -1,69 +1,203 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Home, TrendingUp, Compass, Bookmark, Search } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Home, TrendingUp, Search, Bookmark } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { label: 'Home', href: '/', icon: Home },
+  { label: 'Markets', href: '/category/markets', icon: TrendingUp },
+  { label: 'Search', href: '/search', icon: Search },
+  { label: 'Saved', href: '/saved', icon: Bookmark },
+];
+
+const ITEM_WIDTH = 56; // w-14
+const ITEM_GAP = 6; // gap-1.5
+const STEP = ITEM_WIDTH + ITEM_GAP;
+const MAX_OFFSET = (NAV_ITEMS.length - 1) * STEP;
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+
   const [visible, setVisible] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+  const dragState = useRef<{
+    active: boolean;
+    startX: number;
+    moved: boolean;
+    lastNearest: number | null;
+  }>({
+    active: false,
+    startX: 0,
+    moved: false,
+    lastNearest: null,
+  });
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  }, []);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+      const currentScrollY = Math.max(0, window.scrollY);
       if (currentScrollY <= 60) {
         setVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY - lastScrollY > 5) {
+        lastScrollY = currentScrollY;
+      } else if (currentScrollY - lastScrollY > 5) {
         setVisible(false);
-      } else if (currentScrollY < lastScrollY && lastScrollY - currentScrollY > 5) {
+        lastScrollY = currentScrollY;
+      } else if (lastScrollY - currentScrollY > 5) {
         setVisible(true);
+        lastScrollY = currentScrollY;
       }
-      lastScrollY = currentScrollY;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { label: 'Home', href: '/', icon: Home },
-    { label: 'Markets', href: '/category/markets', icon: TrendingUp },
-    { label: 'Search', href: '/search', icon: Search },
-    { label: 'Economy', href: '/category/economy', icon: Compass },
-    { label: 'Saved', href: '/saved', icon: Bookmark },
-  ];
+  const activeIndex = NAV_ITEMS.findIndex((item) =>
+    item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+  );
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    dragState.current = {
+      active: true,
+      startX: e.clientX,
+      moved: false,
+      lastNearest: activeIndex >= 0 ? activeIndex : 0,
+    };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture is unavailable
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragState.current.active) return;
+
+    const delta = Math.abs(e.clientX - dragState.current.startX);
+    if (!dragState.current.moved && delta > 5) {
+      dragState.current.moved = true;
+      setIsDragging(true);
+    }
+
+    if (dragState.current.moved && trackRef.current && pillRef.current) {
+      const rect = trackRef.current.getBoundingClientRect();
+      const rawX = e.clientX - rect.left - ITEM_WIDTH / 2;
+      const clampedX = Math.max(0, Math.min(MAX_OFFSET, rawX));
+      const nearestIdx = Math.round(clampedX / STEP);
+
+      if (nearestIdx !== dragState.current.lastNearest) {
+        dragState.current.lastNearest = nearestIdx;
+        setHoveredIndex(nearestIdx);
+        // Magnetic snap directly to the nearest icon
+        pillRef.current.style.transform = `translate3d(${nearestIdx * STEP}px, 0, 0) scale(1.12)`;
+      }
+    }
+  };
+
+  const finishDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragState.current.active) return;
+    dragState.current.active = false;
+
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore
+    }
+
+    const targetIdx = dragState.current.lastNearest;
+    if (dragState.current.moved && targetIdx !== null) {
+      const target = NAV_ITEMS[targetIdx];
+      if (target && target.href !== pathname) {
+        router.push(target.href);
+      }
+    }
+
+    dragState.current.moved = false;
+    setIsDragging(false);
+    setHoveredIndex(null);
+  };
+
+  const displayIndex = isDragging && hoveredIndex !== null ? hoveredIndex : activeIndex;
+  const restX = Math.max(0, activeIndex) * STEP;
 
   return (
     <nav
-      className={`md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#70007A] text-white border-t border-[#8e009c] shadow-lg pb-safe transition-transform duration-300 ease-in-out ${
-        visible ? 'translate-y-0' : 'translate-y-full'
+      aria-label="Bottom navigation"
+      className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0 pointer-events-none'
       }`}
     >
-      <div className="flex items-center justify-around h-15 px-2">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        className="relative overflow-hidden touch-none select-none p-1.5 rounded-full bg-neutral-900/35 backdrop-blur-3xl backdrop-saturate-200 border border-white/35 shadow-[0_16px_48px_-8px_rgba(0,0,0,0.45),inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-1.5px_2px_rgba(255,255,255,0.12)] cursor-grab active:cursor-grabbing"
+      >
+        {/* Top specular glass sheen */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-3 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/20 to-transparent"
+        />
+        <div ref={trackRef} className="relative flex items-center gap-1.5">
+          {/* Fluid sliding & draggable convex glass lens pill with subtle brand purple tint */}
+          <span
+            ref={pillRef}
+            aria-hidden="true"
+            className={`absolute top-0 left-0 h-11 w-14 rounded-full will-change-transform bg-gradient-to-b from-[#a832b5]/55 via-[#800974]/40 to-[#4a0052]/35 backdrop-blur-xl backdrop-brightness-110 backdrop-contrast-110 border border-[#e3a3eb]/45 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.65),inset_0_-2px_4px_rgba(112,0,122,0.35),0_4px_16px_rgba(112,0,122,0.35)] pointer-events-none transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              isDragging ? 'brightness-110' : ''
+            } ${displayIndex === -1 && !isDragging ? 'opacity-0 scale-90' : 'opacity-100'}`}
+            style={{
+              transform: `translate3d(${restX}px, 0, 0) scale(1)`,
+            }}
+          />
 
-          return (
-            <Link
-              key={item.label}
-              href={item.href}
-              className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
-                isActive ? 'text-white scale-105' : 'text-purple-200/80 hover:text-white'
-              }`}
-            >
-              <div className="relative">
-                <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
-              </div>
-              <span className={`text-[10px] tracking-tight mt-0.5 ${isActive ? 'font-bold' : 'font-medium'}`}>
-                {item.label}
-              </span>
-            </Link>
-          );
-        })}
+          {NAV_ITEMS.map((item, idx) => {
+            const Icon = item.icon;
+            const isActive = idx === displayIndex;
+
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                aria-label={item.label}
+                title={item.label}
+                draggable={false}
+                onClick={(e) => {
+                  if (dragState.current.moved) e.preventDefault();
+                }}
+                className={`relative z-10 touch-none flex items-center justify-center w-14 h-11 rounded-full transition-colors duration-200 ${
+                  isActive
+                    ? 'text-white'
+                    : 'text-white/65 hover:text-white active:scale-95'
+                }`}
+              >
+                <Icon
+                  size={20}
+                  strokeWidth={isActive ? 2.4 : 1.8}
+                  className="transition-transform duration-200 ease-out"
+                />
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </nav>
   );

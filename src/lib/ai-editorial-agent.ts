@@ -302,7 +302,7 @@ Requirements:
   - "summary": string (140-160 char SEO meta summary)
   - "categorySlug": string (must be one of the allowed categorySlug values)
   - "tags": string (5-7 comma-separated SEO keywords & entities, e.g. "MARKETS, Federal Reserve, Treasury Yields, Wall Street, Monetary Policy")
-  - "contentHtml": string (well-structured HTML using <p class="lead font-medium text-lg text-neutral-800 leading-relaxed mb-4">, <h3 class="text-xl font-bold text-neutral-900 mt-6 mb-3">, <p class="mb-4">, and <blockquote class="border-l-4 border-[#70007A] pl-4 italic my-6 text-neutral-700 bg-purple-50/50 p-4 rounded-r-lg">)`;
+  - "contentHtml": string (well-structured HTML using <p class="lead font-medium text-lg text-neutral-800 leading-relaxed mb-4">, <h3 class="text-xl font-bold text-neutral-900 mt-6 mb-3">, <p class="mb-4">, and <blockquote class="border-l-4 border-[#800974] pl-4 italic my-6 text-neutral-700 bg-purple-50/50 p-4 rounded-r-lg">)`;
 
       const response = await ai.models.generateContent({
         model: 'gemini-3.8-flash',
@@ -457,7 +457,7 @@ Requirements:
       <p class="mb-4">
         Financial desks in New York, London, and Singapore note an accelerated shift toward high-conviction assets. Corporate treasury teams are increasingly directing free cash flow toward mission-critical infrastructure, citing persistent margin pressures and evolving regulatory benchmarks.
       </p>
-      <blockquote class="border-l-4 border-[#70007A] pl-4 italic my-6 text-neutral-700 bg-purple-50/50 p-4 rounded-r-lg">
+      <blockquote class="border-l-4 border-[#800974] pl-4 italic my-6 text-neutral-700 bg-purple-50/50 p-4 rounded-r-lg">
         &ldquo;The modern business landscape rewards institutions that build operational resilience directly into their balance sheets, rather than relying on transitory monetary tailwinds.&rdquo;
       </blockquote>
       <h3 class="text-xl font-bold text-neutral-900 mt-6 mb-3">Institutional Risk and Strategic Outlook</h3>

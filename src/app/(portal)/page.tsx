@@ -12,7 +12,7 @@ import {
   BarChart3 
 } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function HomePage() {
   let leadStory = null;
@@ -104,7 +104,7 @@ export default async function HomePage() {
             <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
               {/* Category Badge */}
               <div>
-                <span className="inline-block px-3 py-1 text-xs font-bold text-white bg-[#70007A] rounded-md tracking-wide">
+                <span className="inline-block px-3 py-1 text-xs font-bold text-white bg-[#800974] rounded-md tracking-wide">
                   {activeLead.category.name}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export default async function HomePage() {
               <div className="flex items-center justify-between pt-2">
                 <Link
                   href={`/news/${activeLead.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 bg-[#70007A] hover:bg-[#590061] text-white text-xs sm:text-sm font-bold rounded-lg transition"
+                  className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 bg-[#800974] hover:bg-[#590061] text-white text-xs sm:text-sm font-bold rounded-lg transition"
                 >
                   <span>Read Full Story</span>
                   <ArrowRight size={16} />
@@ -135,7 +135,7 @@ export default async function HomePage() {
 
                 {/* Indicators / Slider dots */}
                 <div className="flex items-center space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#70007A]"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#800974]"></span>
                   <span className="w-2 h-2 rounded-full bg-white/40"></span>
                   <span className="w-2 h-2 rounded-full bg-white/40"></span>
                   <span className="w-2 h-2 rounded-full bg-white/40"></span>
@@ -167,10 +167,10 @@ export default async function HomePage() {
                   </div>
                 )}
                 <div className="flex-1 min-w-0 space-y-1">
-                  <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-[#800974] uppercase tracking-wider block">
                     {story.category.name}
                   </span>
-                  <h3 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#70007A] transition line-clamp-2 leading-snug">
+                  <h3 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#800974] transition line-clamp-2 leading-snug">
                     {story.title}
                   </h3>
                   <div className="flex items-center gap-1 text-[11px] text-neutral-500 pt-1">
@@ -202,7 +202,7 @@ export default async function HomePage() {
               <div className="relative z-10 pt-4">
                 <Link
                   href="/subscribe"
-                  className="inline-flex items-center justify-between w-full px-4 py-2.5 bg-white hover:bg-neutral-100 text-[#70007A] text-xs font-bold rounded-lg shadow transition"
+                  className="inline-flex items-center justify-between w-full px-4 py-2.5 bg-white hover:bg-neutral-100 text-[#800974] text-xs font-bold rounded-lg shadow transition"
                 >
                   <span>Subscribe Now</span>
                   <ArrowRight size={14} />
@@ -224,10 +224,10 @@ export default async function HomePage() {
               href={item.href}
               className="flex flex-col items-center justify-center p-4 bg-white border border-neutral-200 hover:border-neutral-300 hover:shadow-xs rounded-xl transition text-center group"
             >
-              <div className="p-2.5 rounded-lg text-[#70007A] group-hover:scale-110 transition-transform">
+              <div className="p-2.5 rounded-lg text-[#800974] group-hover:scale-110 transition-transform">
                 <Icon size={24} strokeWidth={2} />
               </div>
-              <span className="text-xs font-bold text-neutral-800 group-hover:text-[#70007A] transition mt-1">
+              <span className="text-xs font-bold text-neutral-800 group-hover:text-[#800974] transition mt-1">
                 {item.label}
               </span>
             </Link>
@@ -243,7 +243,7 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/category/markets"
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#70007A] hover:underline"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#800974] hover:underline"
           >
             <span>View All</span>
             <ArrowRight size={14} />
@@ -267,7 +267,7 @@ export default async function HomePage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition duration-500 ease-out"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#70007A] text-[10px] font-bold text-white uppercase tracking-wider shadow-xs">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#800974] text-[10px] font-bold text-white uppercase tracking-wider shadow-xs">
                     {story.category.name}
                   </span>
                 </div>
@@ -275,11 +275,11 @@ export default async function HomePage() {
               <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   {!story.featuredImage && (
-                    <span className="text-[11px] font-bold text-[#70007A] uppercase tracking-wider block">
+                    <span className="text-[11px] font-bold text-[#800974] uppercase tracking-wider block">
                       {story.category.name}
                     </span>
                   )}
-                  <h3 className="text-[15px] font-bold text-neutral-900 group-hover:text-[#70007A] transition line-clamp-2 leading-snug">
+                  <h3 className="text-[15px] font-bold text-[#800974] group-hover:text-[#5c0653] transition line-clamp-2 leading-snug">
                     {story.title}
                   </h3>
                   {(story.subtitle || story.content) && (
@@ -293,7 +293,7 @@ export default async function HomePage() {
                     <Clock size={12} />
                     <span>3 min read</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#70007A] group-hover:translate-x-0.5 transition-transform">
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#800974] group-hover:translate-x-0.5 transition-transform">
                     <span>Read</span>
                     <ArrowRight size={12} />
                   </span>

@@ -41,7 +41,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
       {/* Top action row */}
       <div className="bg-white p-6 border border-neutral-200/90 rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[11px] uppercase font-bold text-[#70007A] tracking-wider">
+          <span className="text-[11px] uppercase font-bold text-[#800974] tracking-wider">
             Newsroom Repository
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 mt-0.5 tracking-tight">
@@ -54,7 +54,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
 
         <Link
           href="/admin/articles/create"
-          className="inline-flex items-center justify-center gap-2 bg-[#70007A] hover:bg-[#590061] text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
+          className="inline-flex items-center justify-center gap-2 bg-[#800974] hover:bg-[#590061] text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
         >
           <Plus size={16} />
           <span>New Story</span>
@@ -75,7 +75,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
               href={opt.value === 'ALL' ? '/admin/articles' : `/admin/articles?status=${opt.value}`}
               className={`px-3.5 py-1.5 rounded-xl font-bold transition ${
                 isActive
-                  ? 'bg-[#70007A] text-white shadow-xs'
+                  ? 'bg-[#800974] text-white shadow-xs'
                   : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
               }`}
             >
@@ -110,7 +110,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
               articles.map((art) => (
                 <tr key={art.id} className="hover:bg-neutral-50/70 transition">
                   <td className="p-4 font-bold text-sm text-neutral-900 max-w-sm">
-                    <Link href={`/admin/articles/${art.id}/edit`} className="hover:text-[#70007A] line-clamp-1">
+                    <Link href={`/admin/articles/${art.id}/edit`} className="hover:text-[#800974] line-clamp-1">
                       {art.title}
                     </Link>
                   </td>
@@ -135,7 +135,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
                   </td>
                   <td className="p-4 space-x-1 whitespace-nowrap">
                     {art.isBreaking && (
-                      <span className="bg-[#70007A] text-white font-black text-[9px] px-1.5 py-0.5 rounded-sm">
+                      <span className="bg-[#800974] text-white font-black text-[9px] px-1.5 py-0.5 rounded-sm">
                         BREAKING
                       </span>
                     )}
@@ -156,7 +156,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
                   <td className="p-4 text-right whitespace-nowrap space-x-3">
                     <Link
                       href={`/admin/articles/${art.id}/edit`}
-                      className="inline-flex items-center gap-1 text-[#70007A] font-bold hover:underline"
+                      className="inline-flex items-center gap-1 text-[#800974] font-bold hover:underline"
                     >
                       <Edit size={13} />
                       <span>Edit</span>

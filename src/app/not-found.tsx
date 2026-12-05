@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function NotFound() {
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16 font-sans">
-      <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#70007A] mb-2">
+      <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#800974] mb-2">
         404 — Page Not Found
       </span>
       <h1 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-neutral-900 mb-3">
@@ -14,7 +14,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="inline-flex items-center gap-2 bg-[#70007A] hover:bg-[#590061] text-white font-bold px-6 py-2.5 rounded-lg text-xs uppercase tracking-wider transition shadow-sm"
+        className="inline-flex items-center gap-2 bg-[#800974] hover:bg-[#590061] text-white font-bold px-6 py-2.5 rounded-lg text-xs uppercase tracking-wider transition shadow-sm"
       >
         <span>Return to Homepage</span>
       </Link>

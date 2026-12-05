@@ -52,7 +52,7 @@ export default function ArticleDeleteButton({
       type="button"
       onClick={handleDelete}
       disabled={loading}
-      className="inline-flex items-center gap-1 text-red-600 hover:text-[#70007A] font-bold hover:underline disabled:opacity-50 transition"
+      className="inline-flex items-center gap-1 text-red-600 hover:text-[#800974] font-bold hover:underline disabled:opacity-50 transition"
       title="Delete story"
     >
       <Trash2 size={13} />

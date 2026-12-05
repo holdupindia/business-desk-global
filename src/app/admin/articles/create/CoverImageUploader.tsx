@@ -113,14 +113,14 @@ export default function CoverImageUploader({
           />
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-3">
             <label className="cursor-pointer bg-white hover:bg-neutral-100 text-neutral-900 font-bold px-3 py-1.5 rounded-xs text-xs shadow-md flex items-center gap-1.5">
-              <Upload size={14} className="text-[#70007A]" />
+              <Upload size={14} className="text-[#800974]" />
               <span>Change Image</span>
               <input type="file" accept="image/*" onChange={onSelectFile} className="hidden" />
             </label>
           </div>
         </div>
       ) : (
-        <label className="border-2 border-dashed border-neutral-300 hover:border-[#70007A] bg-neutral-50 hover:bg-neutral-100/50 p-6 rounded-xs flex flex-col items-center justify-center cursor-pointer transition text-center">
+        <label className="border-2 border-dashed border-neutral-300 hover:border-[#800974] bg-neutral-50 hover:bg-neutral-100/50 p-6 rounded-xs flex flex-col items-center justify-center cursor-pointer transition text-center">
           <ImageIcon size={32} className="text-neutral-400 mb-2" />
           <span className="text-xs font-bold text-neutral-800">Upload Featured Cover</span>
           <input type="file" accept="image/*" onChange={onSelectFile} className="hidden" />
@@ -133,7 +133,7 @@ export default function CoverImageUploader({
           <div className="bg-white rounded-xs max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
               <div className="flex items-center gap-2">
-                <CropIcon size={18} className="text-[#70007A]" />
+                <CropIcon size={18} className="text-[#800974]" />
                 <h3 className="font-editorial-serif text-lg font-bold text-neutral-900">
                   Crop & Position Image
                 </h3>
@@ -148,7 +148,7 @@ export default function CoverImageUploader({
             </div>
 
             {error && (
-              <div className="p-3 bg-purple-50 text-purple-950 text-xs font-bold border-l-4 border-[#70007A]">
+              <div className="p-3 bg-purple-50 text-purple-950 text-xs font-bold border-l-4 border-[#800974]">
                 {error}
               </div>
             )}
@@ -186,7 +186,7 @@ export default function CoverImageUploader({
                   type="button"
                   disabled={uploading}
                   onClick={handleConfirmCropAndUpload}
-                  className="bg-[#70007A] hover:bg-[#590061] text-white font-bold px-5 py-2 rounded-xs text-xs flex items-center gap-1.5 transition disabled:opacity-50"
+                  className="bg-[#800974] hover:bg-[#590061] text-white font-bold px-5 py-2 rounded-xs text-xs flex items-center gap-1.5 transition disabled:opacity-50"
                 >
                   <Check size={16} />
                   <span>{uploading ? 'Processing & Uploading...' : 'Apply Crop & Save'}</span>

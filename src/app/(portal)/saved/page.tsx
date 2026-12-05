@@ -55,9 +55,8 @@ export default function SavedPage() {
       {/* Header */}
       <div className="border-b border-neutral-200 pb-4 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-3">
-            <span>Saved Stories</span>
-            <Bookmark size={26} className="text-[#70007A]" />
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+            Saved Stories
           </h1>
           <p className="text-sm text-neutral-500 mt-1">
             Articles and market reports saved locally on your device for offline reference.
@@ -84,7 +83,7 @@ export default function SavedPage() {
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 bg-[#70007A] text-white rounded-xl text-xs font-bold shadow-xs hover:bg-[#590061] transition"
+            className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 bg-[#800974] text-white rounded-xl text-xs font-bold shadow-xs hover:bg-[#590061] transition"
           >
             <span>Browse Top Headlines</span>
             <ArrowRight size={14} />
@@ -109,11 +108,11 @@ export default function SavedPage() {
                   </div>
                 )}
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#70007A] block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#800974] block">
                     {art.category}
                   </span>
                   <Link href={`/news/${art.slug}`}>
-                    <h3 className="text-sm sm:text-base font-bold text-neutral-900 group-hover:text-[#70007A] transition leading-snug">
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-900 group-hover:text-[#800974] transition leading-snug">
                       {art.title}
                     </h3>
                   </Link>
@@ -144,7 +143,7 @@ export default function SavedPage() {
                 </button>
                 <Link
                   href={`/news/${art.slug}`}
-                  className="shrink-0 text-xs font-bold text-[#70007A] hover:underline flex items-center gap-1"
+                  className="shrink-0 text-xs font-bold text-[#800974] hover:underline flex items-center gap-1"
                 >
                   <span>Read</span>
                   <ArrowRight size={13} />

@@ -61,7 +61,7 @@ export default async function AdminDashboardOverview() {
       {/* Top Editorial Banner */}
       <div className="bg-white p-6 border border-neutral-200/90 rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[11px] uppercase font-bold tracking-wider text-[#70007A]">
+          <span className="text-[11px] uppercase font-bold tracking-wider text-[#800974]">
             Newsroom Control Center
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 mt-0.5 tracking-tight">
@@ -74,7 +74,7 @@ export default async function AdminDashboardOverview() {
 
         <Link
           href="/admin/articles/create"
-          className="inline-flex items-center justify-center gap-2 bg-[#70007A] hover:bg-[#590061] text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
+          className="inline-flex items-center justify-center gap-2 bg-[#800974] hover:bg-[#590061] text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
         >
           <Plus size={16} />
           <span>Write Story</span>
@@ -127,12 +127,12 @@ export default async function AdminDashboardOverview() {
         </div>
 
         {/* Breaking */}
-        <div className="bg-white p-4 border border-neutral-200/90 rounded-2xl shadow-2xs border-l-4 border-l-[#70007A]">
-          <div className="flex items-center justify-between text-[#70007A] mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#70007A]">Breaking Alerts</span>
+        <div className="bg-white p-4 border border-neutral-200/90 rounded-2xl shadow-2xs border-l-4 border-l-[#800974]">
+          <div className="flex items-center justify-between text-[#800974] mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#800974]">Breaking Alerts</span>
             <Flame size={16} />
           </div>
-          <p className="text-3xl font-extrabold text-[#70007A]">{breakingArticles}</p>
+          <p className="text-3xl font-extrabold text-[#800974]">{breakingArticles}</p>
           <span className="text-[10px] text-purple-700 font-semibold">Active in ticker</span>
         </div>
       </div>
@@ -150,7 +150,7 @@ export default async function AdminDashboardOverview() {
             </div>
             <Link
               href="/admin/articles?status=SUBMITTED_FOR_REVIEW"
-              className="text-xs text-[#70007A] font-bold hover:underline flex items-center gap-1"
+              className="text-xs text-[#800974] font-bold hover:underline flex items-center gap-1"
             >
               <span>View All ({inReviewArticles})</span>
               <ArrowRight size={12} />
@@ -179,7 +179,7 @@ export default async function AdminDashboardOverview() {
                     </div>
                     <Link
                       href={`/admin/articles/${item.id}/edit`}
-                      className="font-bold text-sm sm:text-base text-neutral-900 group-hover:text-[#70007A] line-clamp-1 block leading-snug"
+                      className="font-bold text-sm sm:text-base text-neutral-900 group-hover:text-[#800974] line-clamp-1 block leading-snug"
                     >
                       {item.title}
                     </Link>
@@ -197,7 +197,7 @@ export default async function AdminDashboardOverview() {
 
                   <Link
                     href={`/admin/articles/${item.id}/edit`}
-                    className="shrink-0 bg-neutral-100 hover:bg-[#70007A] hover:text-white text-neutral-800 font-bold px-3 py-1.5 text-xs rounded-lg transition"
+                    className="shrink-0 bg-neutral-100 hover:bg-[#800974] hover:text-white text-neutral-800 font-bold px-3 py-1.5 text-xs rounded-lg transition"
                   >
                     Review
                   </Link>
@@ -216,19 +216,19 @@ export default async function AdminDashboardOverview() {
               </h3>
               <p className="text-xs text-neutral-500">Live stories currently indexed on the portal</p>
             </div>
-            <TrendingUp size={16} className="text-[#70007A]" />
+            <TrendingUp size={16} className="text-[#800974]" />
           </div>
 
           <div className="divide-y divide-neutral-100">
             {recentPublished.map((item) => (
               <div key={item.id} className="py-2.5 group">
-                <span className="text-[10px] font-bold text-[#70007A] uppercase block">
+                <span className="text-[10px] font-bold text-[#800974] uppercase block">
                   {item.category.name}
                 </span>
                 <Link
                   href={`/news/${item.slug}`}
                   target="_blank"
-                  className="font-bold text-sm text-neutral-900 group-hover:text-[#70007A] line-clamp-1 block"
+                  className="font-bold text-sm text-neutral-900 group-hover:text-[#800974] line-clamp-1 block"
                 >
                   {item.title}
                 </Link>
