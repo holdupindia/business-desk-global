@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogTitle = article.seoTitle || article.title;
   const ogDescription =
     article.seoDescription || article.summary || article.subtitle || settings.tagline;
-  const ogImage = article.featuredImage || '/b-icon.png';
+  const ogImage = article.featuredImage
+    ? `/api/og-image?url=${encodeURIComponent(article.featuredImage)}`
+    : '/b-icon.png';
 
   return {
     title: ogTitle,

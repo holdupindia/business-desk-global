@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import prisma from '@/lib/prisma';
 import MarketSnapshotWidget from '@/components/MarketSnapshotWidget';
+import HeroCarousel from '@/components/HeroCarousel';
 import { 
   TrendingUp, 
   ArrowRight, 
@@ -15,52 +16,38 @@ import {
 export const revalidate = 60;
 
 export default async function HomePage() {
-  let leadStory = null;
-  let secondaryStories: any[] = [];
+  let featuredStories: any[] = [];
   let topStories: any[] = [];
-  let activeLead = null;
 
   try {
     const results = await Promise.all([
-      prisma.article.findFirst({
-        where: {
-          status: 'PUBLISHED',
-          isLeadStory: true,
-        },
-        include: { category: true, author: true },
-      }),
       prisma.article.findMany({
         where: {
           status: 'PUBLISHED',
-          isLeadStory: false,
           isFeatured: true,
         },
-        take: 3,
+        take: 5,
         orderBy: { publishedAt: 'desc' },
         include: { category: true },
       }),
       prisma.article.findMany({
         where: {
           status: 'PUBLISHED',
-          isLeadStory: false,
           isFeatured: false,
         },
-        take: 12,
+        take: 17,
         orderBy: { publishedAt: 'desc' },
         include: { category: true },
       }),
     ]);
-    leadStory = results[0];
-    secondaryStories = results[1];
-    topStories = results[2];
-
-    activeLead = leadStory || (await prisma.article.findFirst({
-      where: { status: 'PUBLISHED' },
-      include: { category: true, author: true },
-    }));
+    featuredStories = results[0];
+    topStories = results[1];
   } catch (e) {
     console.warn('Database not connected during static generation, dynamic fallback active.');
   }
+
+  const carouselStories = topStories.slice(0, 5);
+  const gridTopStories = topStories.slice(5);
 
   // Quick category shortcuts for mobile view
   const mobileShortcuts = [
@@ -84,102 +71,54 @@ export default async function HomePage() {
       {/* Full-width Lead Story on top, remaining hero items aligned cleanly underneath */}
       <div className="space-y-8">
         {/* Full-Width Lead Story Card */}
-        {activeLead && (
-          <div className="relative w-full rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[420px] lg:min-h-[480px] bg-neutral-900 group shadow-sm flex flex-col justify-end p-6 sm:p-10 lg:p-12">
-            {/* Background Image */}
-            {activeLead.featuredImage && (
-              <Image
-                src={activeLead.featuredImage}
-                alt={activeLead.title}
-                fill
-                priority
-                sizes="(max-width: 1240px) 100vw, 1240px"
-                className="object-cover opacity-65 group-hover:scale-103 transition-transform duration-500 ease-out"
-              />
-            )}
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent" />
-
-            {/* Card Content */}
-            <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
-              {/* Category Badge */}
-              <div>
-                <span className="inline-block px-3 py-1 text-xs font-bold text-white bg-[#800974] rounded-md tracking-wide">
-                  {activeLead.category.name}
-                </span>
-              </div>
-
-              {/* Headline */}
-              <Link href={`/news/${activeLead.slug}`} className="block">
-                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.15] tracking-tight group-hover:text-neutral-100 transition">
-                  {activeLead.title}
-                </h1>
-              </Link>
-
-              {/* Subtitle */}
-              {activeLead.subtitle && (
-                <p className="text-xs sm:text-base text-neutral-300 line-clamp-2 leading-relaxed max-w-2xl">
-                  {activeLead.subtitle}
-                </p>
-              )}
-
-              {/* Read Full Story Button & Carousel Dots */}
-              <div className="flex items-center justify-between pt-2">
-                <Link
-                  href={`/news/${activeLead.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 bg-[#800974] hover:bg-[#590061] text-white text-xs sm:text-sm font-bold rounded-lg transition"
-                >
-                  <span>Read Full Story</span>
-                  <ArrowRight size={16} />
-                </Link>
-
-                {/* Indicators / Slider dots */}
-                <div className="flex items-center space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#800974]"></span>
-                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Top Banner Carousel (Featured Stories only) */}
+        <HeroCarousel stories={featuredStories} />
 
         {/* Secondary Stories & Market/Subscribe aligned underneath */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Secondary 3 Stacked Stories */}
-          <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3.5">
-            {secondaryStories.map((story) => (
+          {/* Latest Release 3 Stories: horizontal carousel on mobile, stacked on desktop */}
+          <div className="lg:col-span-5 min-w-0 flex flex-col gap-3">
+            <h2 className="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">
+              Latest Releases
+            </h2>
+            <div className="flex flex-row lg:flex-col lg:justify-between gap-3.5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {carouselStories.map((story) => (
               <Link
                 key={story.id}
                 href={`/news/${story.slug}`}
-                className="group flex gap-3.5 sm:gap-4 items-center p-3 rounded-2xl bg-white border border-neutral-200/80 hover:border-purple-200 hover:shadow-sm transition-all duration-300 min-w-0"
+                className="group shrink-0 w-[82vw] sm:w-[320px] lg:w-auto snap-start flex flex-col lg:flex-row gap-3 lg:gap-4 lg:items-center p-3 rounded-2xl bg-white border border-neutral-200/80 hover:border-purple-200 hover:shadow-sm transition-all duration-300 min-w-0"
               >
                 {story.featuredImage && (
-                  <div className="relative w-24 sm:w-36 aspect-video shrink-0 rounded-xl overflow-hidden bg-neutral-100">
+                  <div className="relative w-full lg:w-36 aspect-video shrink-0 rounded-xl overflow-hidden bg-neutral-100">
                     <Image
                       src={story.featuredImage}
                       alt={story.title}
                       fill
-                      sizes="(max-width: 640px) 96px, 144px"
+                      sizes="(max-width: 1024px) 82vw, 144px"
                       className="object-cover group-hover:scale-105 transition duration-300"
                     />
                   </div>
                 )}
-                <div className="flex-1 min-w-0 space-y-1">
+                <div className="flex-1 min-w-0 space-y-1.5">
                   <span className="text-[11px] font-bold text-[#800974] uppercase tracking-wider block">
                     {story.category.name}
                   </span>
-                  <h3 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#800974] transition line-clamp-2 leading-snug">
+                  <h3 className="text-sm font-bold text-neutral-900 group-hover:text-[#800974] transition line-clamp-2 leading-snug">
                     {story.title}
                   </h3>
-                  <div className="flex items-center gap-1 text-[11px] text-neutral-500 pt-1">
+                  {(story.subtitle || story.content) && (
+                    <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed lg:hidden">
+                      {story.subtitle || story.content.replace(/<[^>]+>/g, '').trim()}
+                    </p>
+                  )}
+                  <div className="flex items-center gap-1 text-[11px] text-neutral-500 pt-0.5">
                     <Clock size={12} />
                     <span>4 min read</span>
                   </div>
                 </div>
               </Link>
             ))}
+            </div>
           </div>
 
           {/* Market Snapshot & Newsletter Banner aligned side-by-side on desktop */}
@@ -252,7 +191,7 @@ export default async function HomePage() {
 
         {/* 12 Recent Articles in 4 Column Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {topStories.map((story) => (
+          {gridTopStories.map((story) => (
             <Link
               key={story.id}
               href={`/news/${story.slug}`}

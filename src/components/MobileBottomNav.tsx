@@ -78,20 +78,20 @@ export default function MobileBottomNav() {
       moved: false,
       lastNearest: activeIndex >= 0 ? activeIndex : 0,
     };
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // Ignore if pointer capture is unavailable
-    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragState.current.active) return;
 
     const delta = Math.abs(e.clientX - dragState.current.startX);
-    if (!dragState.current.moved && delta > 5) {
+    if (!dragState.current.moved && delta > 12) {
       dragState.current.moved = true;
       setIsDragging(true);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is unavailable
+      }
     }
 
     if (dragState.current.moved && trackRef.current && pillRef.current) {
@@ -100,11 +100,12 @@ export default function MobileBottomNav() {
       const clampedX = Math.max(0, Math.min(MAX_OFFSET, rawX));
       const nearestIdx = Math.round(clampedX / STEP);
 
+      // Continuously follow finger for fluid motion during drag
+      pillRef.current.style.transform = `translate3d(${clampedX}px, 0, 0) scale(1.12)`;
+
       if (nearestIdx !== dragState.current.lastNearest) {
         dragState.current.lastNearest = nearestIdx;
         setHoveredIndex(nearestIdx);
-        // Magnetic snap directly to the nearest icon
-        pillRef.current.style.transform = `translate3d(${nearestIdx * STEP}px, 0, 0) scale(1.12)`;
       }
     }
   };
@@ -161,8 +162,10 @@ export default function MobileBottomNav() {
           <span
             ref={pillRef}
             aria-hidden="true"
-            className={`absolute top-0 left-0 h-11 w-14 rounded-full will-change-transform bg-gradient-to-b from-[#a832b5]/55 via-[#800974]/40 to-[#4a0052]/35 backdrop-blur-xl backdrop-brightness-110 backdrop-contrast-110 border border-[#e3a3eb]/45 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.65),inset_0_-2px_4px_rgba(112,0,122,0.35),0_4px_16px_rgba(112,0,122,0.35)] pointer-events-none transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-              isDragging ? 'brightness-110' : ''
+            className={`absolute top-0 left-0 h-11 w-14 rounded-full will-change-transform bg-gradient-to-b from-[#a832b5]/55 via-[#800974]/40 to-[#4a0052]/35 backdrop-blur-xl backdrop-brightness-110 backdrop-contrast-110 border border-[#e3a3eb]/45 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.65),inset_0_-2px_4px_rgba(112,0,122,0.35),0_4px_16px_rgba(112,0,122,0.35)] pointer-events-none ${
+              isDragging
+                ? 'brightness-110 transition-none'
+                : 'transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]'
             } ${displayIndex === -1 && !isDragging ? 'opacity-0 scale-90' : 'opacity-100'}`}
             style={{
               transform: `translate3d(${restX}px, 0, 0) scale(1)`,
