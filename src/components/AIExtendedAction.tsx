@@ -35,7 +35,10 @@ export default function AIExtendedAction() {
         body: JSON.stringify({ action: 'research', count: 6 }),
       });
 
-      const data = await res.json();
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await res.json()
+        : { error: `Server returned ${res.status} (${res.statusText || 'non-JSON response'})` };
       if (!res.ok) {
         throw new Error(data.error || 'Failed to research trending topics');
       }
@@ -73,7 +76,10 @@ export default function AIExtendedAction() {
         }),
       });
 
-      const data = await res.json();
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await res.json()
+        : { error: `Server returned ${res.status} (${res.statusText || 'non-JSON response'})` };
       if (!res.ok) {
         throw new Error(data.error || 'Failed to generate selected stories');
       }

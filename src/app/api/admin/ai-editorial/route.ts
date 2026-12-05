@@ -3,6 +3,8 @@ import { runAIEditorialAgent, researchTrendingTopics } from '@/lib/ai-editorial-
 import { getSession, canPublish } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
   try {
     const session = await getSession();
