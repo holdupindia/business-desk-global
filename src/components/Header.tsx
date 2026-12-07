@@ -211,6 +211,15 @@ export default function Header({ categories, regions }: HeaderProps) {
                     </Link>
                   );
                 })}
+                <div className="pt-2 mt-2 border-t border-neutral-100">
+                  <Link
+                    href="/founders"
+                    onClick={() => setMobileDrawerOpen(false)}
+                    className="block px-3 py-2 text-[17px] font-bold tracking-wide text-[#B08D57] hover:bg-neutral-50 rounded-xl transition"
+                  >
+                    THE FOUNDERS
+                  </Link>
+                </div>
               </div>
             </div>
 

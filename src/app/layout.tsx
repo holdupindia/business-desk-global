@@ -103,9 +103,13 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${anton.variable} ${sourceSerif.variable} ${playfairDisplay.variable}`}
     >
-      <body className="antialiased min-h-screen font-sans bg-white text-neutral-900">
+      <body
+        suppressHydrationWarning
+        className="antialiased min-h-screen font-sans bg-white text-neutral-900"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
