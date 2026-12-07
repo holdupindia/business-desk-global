@@ -19,7 +19,7 @@ const SAMPLE_FOUNDERS = [
   },
   {
     id: 'REC-002',
-    slug: 'kumaresh-singha',
+    slug: 'arjun-mehta',
     name: 'Arjun Mehta',
     role: 'Co-Founder',
     company: 'Atelier North',
@@ -32,7 +32,7 @@ const SAMPLE_FOUNDERS = [
   },
   {
     id: 'REC-003',
-    slug: 'kumaresh-singha',
+    slug: 'rhea-sen',
     name: 'Rhea Sen',
     role: 'Founder',
     company: 'Kora Labs',

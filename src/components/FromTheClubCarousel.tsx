@@ -16,7 +16,7 @@ const CLUB_FOUNDERS = [
   },
   {
     id: 'REC-002',
-    slug: 'kumaresh-singha',
+    slug: 'arjun-mehta',
     name: 'Arjun Mehta',
     company: 'Co-Founder, Atelier North',
     image: '/images/founders/arjun-mehta.jpg',
@@ -26,7 +26,7 @@ const CLUB_FOUNDERS = [
   },
   {
     id: 'REC-003',
-    slug: 'kumaresh-singha',
+    slug: 'rhea-sen',
     name: 'Rhea Sen',
     company: 'Founder, Kora Labs',
     image: '/images/founders/rhea-sen.jpg',

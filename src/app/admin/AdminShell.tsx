@@ -83,6 +83,12 @@ export default function AdminShell({
       icon: Layers,
       exact: true,
     },
+    {
+      title: 'The Founders',
+      href: '/admin/founders',
+      icon: Users,
+      exact: false,
+    },
   ];
 
   if (['SUPER_ADMIN', 'TEAM'].includes(session.role)) {
@@ -134,10 +140,10 @@ export default function AdminShell({
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-15 flex items-center justify-between gap-4">
           {/* Left: Brand Identity */}
           <div className="flex items-center space-x-6 shrink-0">
-            {/* Mobile Hamburger toggle */}
+            {/* Hamburger toggle */}
             <button
               onClick={() => setMobileDrawerOpen(!mobileDrawerOpen)}
-              className="lg:hidden p-2 text-neutral-700 hover:text-black rounded-sm border border-neutral-200"
+              className="p-2 text-neutral-700 hover:text-black rounded-sm border border-neutral-200"
               aria-label="Open Menu"
             >
               {mobileDrawerOpen ? <X size={20} /> : <Menu size={20} />}
@@ -169,8 +175,8 @@ export default function AdminShell({
             </Link>
           </div>
 
-          {/* Center: Navigation Links in unified bar */}
-          <nav className="hidden lg:flex items-center space-x-1.5 text-xs font-bold">
+          {/* Center: Navigation Links moved to Hamburger Dropdown */}
+          <nav className="hidden items-center space-x-1.5 text-xs font-bold">
             {navLinks.map((link) => {
               const active = link.exact
                 ? pathname === link.href
@@ -222,9 +228,9 @@ export default function AdminShell({
         </div>
       </header>
 
-      {/* Mobile Slide-in Sidebar Navigation */}
+      {/* Slide-in Sidebar Navigation */}
       <div
-        className={`lg:hidden fixed inset-0 z-50 flex transition-all duration-300 ${
+        className={`fixed inset-0 z-50 flex transition-all duration-300 ${
           mobileDrawerOpen ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
         }`}
         aria-hidden={!mobileDrawerOpen}

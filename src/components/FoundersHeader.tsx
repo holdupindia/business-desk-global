@@ -18,6 +18,7 @@ const FULL_LOGO_TEXT = 'THE FOUNDERS';
 export default function FoundersHeader() {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [typedCount, setTypedCount] = useState(0);
   const pathname = usePathname();
 
@@ -34,6 +35,7 @@ export default function FoundersHeader() {
 
     const handleScroll = () => {
       const currentScrollY = Math.max(0, window.scrollY);
+      setScrolled(currentScrollY > 10);
       if (currentScrollY <= 60) {
         setVisible(true);
         lastScrollY = currentScrollY;
@@ -82,21 +84,8 @@ export default function FoundersHeader() {
           </Link>
         </div>
 
-        {/* Right Controls: Business Desk Button (Desktop) + Hamburger */}
-        <div className="flex items-center gap-4">
-          <Link
-            href="/"
-            title="The Business Desk"
-            aria-label="The Business Desk"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-sm overflow-hidden hover:opacity-90 transition-opacity"
-          >
-            <img
-              src="/icon.png"
-              alt="The Business Desk"
-              className="h-8 w-8 object-cover"
-            />
-          </Link>
-          <button
+        {/* Hamburger Button */}
+        <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
@@ -119,10 +108,25 @@ export default function FoundersHeader() {
             }`}
           />
         </button>
-        </div>
       </div>
 
       </header>
+
+      {/* Sticky Right-Edge Business Desk Icon */}
+      <Link
+        href="/"
+        title="The Business Desk"
+        aria-label="The Business Desk"
+        className={`fixed right-2 top-[42%] -translate-y-1/2 z-40 inline-flex items-center justify-center hover:scale-105 hover:opacity-100 transition-all duration-300 ${
+          scrolled ? 'opacity-35' : 'opacity-100'
+        }`}
+      >
+        <img
+          src="/icon.png"
+          alt="The Business Desk"
+          className="h-7 w-7 rounded-sm object-cover"
+        />
+      </Link>
 
       {/* Full-Screen Editorial Overlay */}
       <div
