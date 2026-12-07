@@ -162,7 +162,7 @@ export default async function FounderProfilePage({
                     title={`${founder.name} — Founder Conversation`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    className="h-full w-full"
+                    className="h-full w-full grayscale contrast-125"
                   />
                 </div>
               );
