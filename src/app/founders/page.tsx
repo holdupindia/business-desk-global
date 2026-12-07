@@ -1,13 +1,54 @@
 import Link from 'next/link';
-import FoundersHeroSlider from '@/components/FoundersHeroSlider';
-import FromTheClubCarousel from '@/components/FromTheClubCarousel';
+import prisma from '@/lib/prisma';
+import FoundersHeroSlider, { type HeroSlide } from '@/components/FoundersHeroSlider';
+import FromTheClubCarousel, { type ClubFounder } from '@/components/FromTheClubCarousel';
 import PhilosophySlider from '@/components/PhilosophySlider';
 
-export default function FoundersHomePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function FoundersHomePage() {
+  let heroSlides: HeroSlide[] = [];
+  let clubFounders: ClubFounder[] = [];
+
+  try {
+    if (prisma.founder) {
+      const founders = await prisma.founder.findMany({
+        where: { published: true },
+        orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
+      });
+
+      heroSlides = founders
+        .filter((f) => f.featuredInHero)
+        .map((f) => ({
+          slug: f.slug,
+          quoteLead: f.quote,
+          quoteHighlight: f.quoteHighlight,
+          name: f.name,
+          role: `${f.role}, ${f.company}`,
+          image: f.portrait,
+        }));
+
+      clubFounders = founders
+        .filter((f) => f.featuredInClub)
+        .map((f) => ({
+          id: f.recordId,
+          slug: f.slug,
+          name: f.name,
+          company: `${f.role}, ${f.company}`,
+          image: f.portrait,
+          imgPosition: f.imgPosition || 'object-center',
+          summary: f.descriptor,
+        }));
+    }
+  } catch {
+    heroSlides = [];
+    clubFounders = [];
+  }
+
   return (
     <div>
       {/* 02 / Lead Story — Minimal Quote & Portrait */}
-      <FoundersHeroSlider />
+      <FoundersHeroSlider slides={heroSlides} />
 
       {/* 03 / Purpose Statement */}
       <section className="bg-[#EDE8DD] text-[#0D0D0D] border-b border-[#B08D57]/25">
@@ -31,7 +72,7 @@ export default function FoundersHomePage() {
             </Link>
           </div>
 
-          <FromTheClubCarousel />
+          <FromTheClubCarousel founders={clubFounders} />
         </div>
       </section>
 

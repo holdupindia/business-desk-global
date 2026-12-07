@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-const CLUB_FOUNDERS: Array<{
+export type ClubFounder = {
   id: string;
   slug: string;
   name: string;
@@ -11,9 +11,13 @@ const CLUB_FOUNDERS: Array<{
   image: string;
   imgPosition: string;
   summary: string;
-}> = [];
+};
 
-export default function FromTheClubCarousel() {
+export default function FromTheClubCarousel({
+  founders = [],
+}: {
+  founders?: ClubFounder[];
+}) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
   const [paused, setPaused] = useState(false);
@@ -56,7 +60,7 @@ export default function FromTheClubCarousel() {
     const step = () => {
       if (window.innerWidth < 768) {
         const firstCard = el.children[0] as HTMLElement | undefined;
-        const firstDup = el.children[CLUB_FOUNDERS.length] as HTMLElement | undefined;
+        const firstDup = el.children[founders.length] as HTMLElement | undefined;
         if (firstCard && firstDup) {
           const loopWidth = firstDup.offsetLeft - firstCard.offsetLeft;
           if (loopWidth > 0) {
@@ -75,6 +79,14 @@ export default function FromTheClubCarousel() {
     return () => cancelAnimationFrame(rafId);
   }, [paused]);
 
+  if (founders.length === 0) {
+    return (
+      <p className="text-sm text-[#6E6E6E]">
+        No founder profiles published yet.
+      </p>
+    );
+  }
+
   return (
     <div
       ref={scrollRef}
@@ -86,12 +98,12 @@ export default function FromTheClubCarousel() {
       onMouseLeave={scheduleResume}
       className="flex overflow-x-auto scroll-pl-4 gap-5 -mx-4 px-4 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible"
     >
-      {[...CLUB_FOUNDERS, ...CLUB_FOUNDERS].map((item, idx) => (
+      {[...founders, ...founders].map((item, idx) => (
         <Link
           key={`${item.id}-${idx}`}
           href={`/founders/archive/${item.slug}`}
           className={`group block w-[78vw] sm:w-[58vw] md:w-auto shrink-0 bg-[#141414] md:bg-transparent border border-[#F5F4F0]/10 md:border-0 md:border-t md:border-[#F5F4F0]/15 p-4 md:p-0 md:pt-5 space-y-4 ${
-            idx >= CLUB_FOUNDERS.length ? 'md:hidden' : ''
+            idx >= founders.length ? 'md:hidden' : ''
           }`}
         >
           <div className="aspect-[4/5] w-full bg-[#0D0D0D] overflow-hidden border border-[#B08D57]/70 group-hover:border-[#B08D57] transition-colors">

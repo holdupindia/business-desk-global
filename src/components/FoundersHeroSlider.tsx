@@ -3,27 +3,55 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
-const HERO_SLIDES = [
-  {
-    quoteLead: 'Every breakthrough has a long chapter',
-    quoteHighlight: 'no one talks about.',
-    name: 'Kumaresh Singha',
-    role: 'Founder, Hold Up',
-    image: '/images/founders/kumaresh-singha.jpg',
-  },
-];
+export type HeroSlide = {
+  slug: string;
+  quoteLead: string;
+  quoteHighlight: string;
+  name: string;
+  role: string;
+  image: string;
+};
 
-export default function FoundersHeroSlider() {
+export default function FoundersHeroSlider({
+  slides = [],
+}: {
+  slides?: HeroSlide[];
+}) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    if (slides.length <= 1) return;
     const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActive((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
-  const current = HERO_SLIDES[active];
+  if (slides.length === 0) {
+    return (
+      <section className="relative bg-[#0D0D0D] text-[#F5F4F0] border-b border-[#B08D57]/25 overflow-hidden">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-24 md:py-32">
+          <div className="max-w-2xl space-y-5">
+            <h1 className="font-[family-name:var(--font-display-serif)] text-2xl sm:text-5xl lg:text-[54px] leading-[1.15] tracking-tight">
+              <span className="text-[#B08D57] mr-1">“</span>Every breakthrough
+              has a long chapter{' '}
+              <span className="text-[#B08D57]">no one talks about.</span>”
+            </h1>
+            <div className="pt-2">
+              <Link
+                href="/founders/archive"
+                className="inline-block border border-[#B08D57] px-5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#F5F4F0] hover:bg-[#B08D57] hover:text-[#0D0D0D] transition-colors"
+              >
+                Explore The Club
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  const current = slides[active % slides.length];
 
   return (
     <section className="relative bg-[#0D0D0D] text-[#F5F4F0] border-b border-[#B08D57]/25 overflow-hidden">
@@ -48,18 +76,28 @@ export default function FoundersHeroSlider() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-24 md:py-32">
         <div className="max-w-[55%] sm:max-w-2xl space-y-4 sm:space-y-6">
           <div className="grid">
-            {HERO_SLIDES.map((slide, idx) => (
+            {slides.map((slide, idx) => (
               <div
-                key={slide.name}
-                aria-hidden={active !== idx}
+                key={slide.slug}
+                aria-hidden={active % slides.length !== idx}
                 className={`col-start-1 row-start-1 space-y-4 sm:space-y-6 transition-opacity duration-700 ease-in-out ${
-                  active === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  active % slides.length === idx
+                    ? 'opacity-100'
+                    : 'opacity-0 pointer-events-none'
                 }`}
               >
                 <h1 className="font-[family-name:var(--font-display-serif)] text-base sm:text-5xl lg:text-[54px] leading-[1.25] sm:leading-[1.12] tracking-tight">
                   <span className="text-[#B08D57] mr-1">“</span>
-                  {slide.quoteLead}{' '}
-                  <span className="text-[#B08D57]">{slide.quoteHighlight}</span>”
+                  {slide.quoteLead}
+                  {slide.quoteHighlight && (
+                    <>
+                      {' '}
+                      <span className="text-[#B08D57]">
+                        {slide.quoteHighlight}
+                      </span>
+                    </>
+                  )}
+                  ”
                 </h1>
                 <div className="pt-1 sm:pt-2 space-y-0.5 sm:space-y-1.5">
                   <p className="text-[11px] sm:text-sm uppercase tracking-[0.2em] text-[#F5F4F0]">
@@ -73,10 +111,16 @@ export default function FoundersHeroSlider() {
             ))}
           </div>
 
-          <div className="pt-1 sm:pt-2">
+          <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3">
+            <Link
+              href={`/founders/archive/${current.slug}`}
+              className="inline-block border border-[#B08D57] bg-[#B08D57] px-5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#0D0D0D] hover:bg-transparent hover:text-[#F5F4F0] transition-colors"
+            >
+              View Profile
+            </Link>
             <Link
               href="/founders/archive"
-              className="inline-block border border-[#B08D57] px-5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#F5F4F0] hover:bg-[#B08D57] hover:text-[#0D0D0D] transition-colors"
+              className="inline-block border border-[#B08D57]/60 px-5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#F5F4F0] hover:border-[#B08D57] transition-colors"
             >
               Explore The Club
             </Link>
