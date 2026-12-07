@@ -25,12 +25,16 @@ export default async function ConversationsPage() {
     youtubeUrl: string;
   }[] = [];
 
-  if (prisma.founder) {
-    await ensureFoundersSeeded();
-    founders = await prisma.founder.findMany({
-      where: { published: true },
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
-    });
+  try {
+    if (prisma.founder) {
+      await ensureFoundersSeeded();
+      founders = await prisma.founder.findMany({
+        where: { published: true },
+        orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
+      });
+    }
+  } catch {
+    founders = [];
   }
 
   const videoFounders = founders.filter((f) => getYouTubeEmbedUrl(f.youtubeUrl));

@@ -103,9 +103,14 @@ export default async function FounderProfilePage({
   const { slug } = await params;
   await ensureFoundersSeeded();
 
-  const dbFounder = prisma.founder
-    ? await prisma.founder.findUnique({ where: { slug } })
-    : null;
+  let dbFounder = null;
+  try {
+    if (prisma.founder) {
+      dbFounder = await prisma.founder.findUnique({ where: { slug } });
+    }
+  } catch {
+    dbFounder = null;
+  }
   const founder = dbFounder
     ? {
         id: dbFounder.recordId,

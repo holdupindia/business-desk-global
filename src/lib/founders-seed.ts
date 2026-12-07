@@ -141,15 +141,19 @@ export const INITIAL_FOUNDERS = [
 }));
 
 export async function ensureFoundersSeeded() {
-  if (!prisma.founder) return;
-  const count = await prisma.founder.count();
-  if (count > 0) return;
+  try {
+    if (!prisma.founder) return;
+    const count = await prisma.founder.count();
+    if (count > 0) return;
 
-  for (const founder of INITIAL_FOUNDERS) {
-    await prisma.founder.upsert({
-      where: { slug: founder.slug },
-      update: {},
-      create: founder,
-    });
+    for (const founder of INITIAL_FOUNDERS) {
+      await prisma.founder.upsert({
+        where: { slug: founder.slug },
+        update: {},
+        create: founder,
+      });
+    }
+  } catch {
+    // Gracefully skip seeding if table is not yet migrated
   }
 }
