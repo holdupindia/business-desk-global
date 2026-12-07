@@ -14,26 +14,6 @@ const CLUB_FOUNDERS = [
     summary:
       'Building an independent editorial archive for entrepreneurial journeys.',
   },
-  {
-    id: 'REC-002',
-    slug: 'arjun-mehta',
-    name: 'Arjun Mehta',
-    company: 'Co-Founder, Atelier North',
-    image: '/images/founders/arjun-mehta.jpg',
-    imgPosition: 'object-[75%_20%]',
-    summary:
-      'Scaling a design-led manufacturing studio from a two-person workshop.',
-  },
-  {
-    id: 'REC-003',
-    slug: 'rhea-sen',
-    name: 'Rhea Sen',
-    company: 'Founder, Kora Labs',
-    image: '/images/founders/rhea-sen.jpg',
-    imgPosition: 'object-[75%_20%]',
-    summary:
-      'Navigating early product pivots, capital discipline, and quiet leadership.',
-  },
 ];
 
 export default function FromTheClubCarousel() {

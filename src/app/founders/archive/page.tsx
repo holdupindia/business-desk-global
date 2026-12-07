@@ -17,32 +17,6 @@ const SAMPLE_FOUNDERS = [
     imgPosition: 'object-center scale-90 translate-x-5',
     descriptor: 'Building an independent editorial archive for entrepreneurial journeys.',
   },
-  {
-    id: 'REC-002',
-    slug: 'arjun-mehta',
-    name: 'Arjun Mehta',
-    role: 'Co-Founder',
-    company: 'Atelier North',
-    industry: 'Design & Manufacturing',
-    stage: 'Growth Stage',
-    location: 'India',
-    image: '/images/founders/arjun-mehta.jpg',
-    imgPosition: 'object-[75%_20%]',
-    descriptor: 'Scaling a design-led manufacturing studio from a two-person workshop.',
-  },
-  {
-    id: 'REC-003',
-    slug: 'rhea-sen',
-    name: 'Rhea Sen',
-    role: 'Founder',
-    company: 'Kora Labs',
-    industry: 'Technology & AI',
-    stage: 'Early Stage',
-    location: 'India',
-    image: '/images/founders/rhea-sen.jpg',
-    imgPosition: 'object-[75%_20%]',
-    descriptor: 'Navigating early product pivots, capital discipline, and quiet leadership.',
-  },
 ];
 
 export default function ArchivePage() {

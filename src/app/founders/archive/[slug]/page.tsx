@@ -41,48 +41,6 @@ const FOUNDERS_DATA: Record<
       'Through Hold Up and THE FOUNDERS, Kumaresh set out to build a permanent record that treats founder journeys with documentary care rather than promotional hype.',
     ],
   },
-  'arjun-mehta': {
-    id: 'REC-002',
-    name: 'Arjun Mehta',
-    role: 'Co-Founder',
-    company: 'Atelier North',
-    location: 'India',
-    industry: 'Design & Manufacturing',
-    portrait: '/images/founders/arjun-mehta.jpg',
-    quote: 'The hardest decisions happen long before anyone is watching.',
-    bio: 'Arjun Mehta is the co-founder of Atelier North, a design-led manufacturing studio built from a two-person workshop into an international production house.',
-    themes: ['Craftsmanship', 'Supply Chain Discipline', 'Sustainable Growth'],
-    milestones: [
-      { year: '2021', event: 'Started Atelier North in a small two-person workshop.' },
-      { year: '2023', event: 'Expanded into custom architectural hardware and export.' },
-      { year: '2025', event: 'Established zero-waste precision manufacturing lines.' },
-    ],
-    writtenProfile: [
-      'Scaling a physical product business requires patience that rarely fits into quarterly narratives. Every tooling decision and supplier relationship compounds over years.',
-      'Arjun’s journey reflects a deliberate choice to prioritize unit economics and craft over rapid, fragile expansion.',
-    ],
-  },
-  'rhea-sen': {
-    id: 'REC-003',
-    name: 'Rhea Sen',
-    role: 'Founder',
-    company: 'Kora Labs',
-    location: 'India',
-    industry: 'Technology & AI',
-    portrait: '/images/founders/rhea-sen.jpg',
-    quote: 'Clarity is built in quiet rooms, not on loud stages.',
-    bio: 'Rhea Sen is the founder of Kora Labs, an applied AI research and product company focused on workflow reliability for small enterprises.',
-    themes: ['Product Focus', 'Capital Discipline', 'Quiet Leadership'],
-    milestones: [
-      { year: '2022', event: 'Founded Kora Labs after leaving enterprise consulting.' },
-      { year: '2024', event: 'Pivoted the core platform based on early customer retention data.' },
-      { year: '2026', event: 'Reached profitability across core enterprise deployments.' },
-    ],
-    writtenProfile: [
-      'Early product pivots are often framed as sudden breakthroughs, when in reality they are the result of months of uncomfortable customer conversations.',
-      'Rhea’s work at Kora Labs demonstrates how disciplined listening can turn an uncertain prototype into a durable software business.',
-    ],
-  },
 };
 
 export const dynamic = 'force-dynamic';

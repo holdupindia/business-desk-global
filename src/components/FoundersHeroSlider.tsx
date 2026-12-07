@@ -11,20 +11,6 @@ const HERO_SLIDES = [
     role: 'Founder, Hold Up',
     image: '/images/founders/kumaresh-singha.jpg',
   },
-  {
-    quoteLead: 'The hardest decisions happen long before',
-    quoteHighlight: 'anyone is watching.',
-    name: 'Arjun Mehta',
-    role: 'Co-Founder, Atelier North',
-    image: '/images/founders/arjun-mehta.jpg',
-  },
-  {
-    quoteLead: 'Clarity is built in quiet rooms,',
-    quoteHighlight: 'not on loud stages.',
-    name: 'Rhea Sen',
-    role: 'Founder, Kora Labs',
-    image: '/images/founders/rhea-sen.jpg',
-  },
 ];
 
 export default function FoundersHeroSlider() {
