@@ -14,7 +14,34 @@ const SAMPLE_FOUNDERS = [
     stage: 'Early Stage',
     location: 'India',
     image: '/images/founders/kumaresh-singha.jpg',
+    imgPosition: 'object-center scale-90 translate-x-5',
     descriptor: 'Building an independent editorial archive for entrepreneurial journeys.',
+  },
+  {
+    id: 'REC-002',
+    slug: 'kumaresh-singha',
+    name: 'Arjun Mehta',
+    role: 'Co-Founder',
+    company: 'Atelier North',
+    industry: 'Design & Manufacturing',
+    stage: 'Growth Stage',
+    location: 'India',
+    image: '/images/founders/arjun-mehta.jpg',
+    imgPosition: 'object-[75%_20%]',
+    descriptor: 'Scaling a design-led manufacturing studio from a two-person workshop.',
+  },
+  {
+    id: 'REC-003',
+    slug: 'kumaresh-singha',
+    name: 'Rhea Sen',
+    role: 'Founder',
+    company: 'Kora Labs',
+    industry: 'Technology & AI',
+    stage: 'Early Stage',
+    location: 'India',
+    image: '/images/founders/rhea-sen.jpg',
+    imgPosition: 'object-[75%_20%]',
+    descriptor: 'Navigating early product pivots, capital discipline, and quiet leadership.',
   },
 ];
 
@@ -102,16 +129,20 @@ export default function ArchivePage() {
               <Link
                 key={founder.id}
                 href={`/founders/archive/${founder.slug}`}
-                className="group block border-t border-[#0D0D0D]/15 pt-4 space-y-3"
+                className="group block border border-[#B08D57]/35 hover:border-[#B08D57] bg-white/50 p-4 space-y-4 transition-all duration-300 hover:-translate-y-0.5"
               >
-                <div className="aspect-[4/4.5] bg-[#0D0D0D] overflow-hidden border border-[#0D0D0D]/10">
+                <div className="aspect-[4/4.5] bg-[#0D0D0D] overflow-hidden border border-[#B08D57]/60 group-hover:border-[#B08D57] transition-colors">
                   <img
                     src={founder.image}
                     alt={founder.name}
-                    className="h-full w-full object-cover object-top grayscale contrast-125 transition-transform duration-500 group-hover:scale-[1.02]"
+                    className={`h-full w-full object-cover ${founder.imgPosition} grayscale contrast-125 transition-transform duration-500 group-hover:scale-[1.03]`}
                   />
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#B08D57]">
+                    <span>{founder.id}</span>
+                    <span>{founder.industry}</span>
+                  </div>
                   <h2 className="font-[family-name:var(--font-display-serif)] text-xl group-hover:text-[#B08D57] transition-colors">
                     {founder.name}
                   </h2>
@@ -122,8 +153,8 @@ export default function ArchivePage() {
                     {founder.descriptor}
                   </p>
                   <div className="pt-3">
-                    <span className="inline-block px-5 py-2.5 text-xs uppercase tracking-[0.16em] border border-[#0D0D0D]/20 text-[#0D0D0D] group-hover:border-[#0D0D0D] group-hover:bg-[#0D0D0D] group-hover:text-[#F5F4F0] transition-colors">
-                      View Profile
+                    <span className="inline-block px-5 py-2.5 text-xs uppercase tracking-[0.16em] border border-[#B08D57]/60 text-[#0D0D0D] group-hover:border-[#0D0D0D] group-hover:bg-[#0D0D0D] group-hover:text-[#F5F4F0] transition-colors">
+                      View Profile →
                     </span>
                   </div>
                 </div>

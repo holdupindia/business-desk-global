@@ -27,7 +27,7 @@ export default function FoundersHomePage() {
               href="/founders/archive"
               className="text-xs uppercase tracking-[0.16em] text-[#B08D57] hover:text-[#F5F4F0] transition-colors"
             >
-              View All Records
+              View Archive
             </Link>
           </div>
 
