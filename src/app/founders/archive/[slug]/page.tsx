@@ -19,29 +19,7 @@ const FOUNDERS_DATA: Record<
     milestones: { year: string; event: string }[];
     writtenProfile: string[];
   }
-> = {
-  'kumaresh-singha': {
-    id: 'REC-001',
-    name: 'Kumaresh Singha',
-    role: 'Founder',
-    company: 'Hold Up',
-    location: 'India',
-    industry: 'Media & Publishing',
-    portrait: '/images/founders/kumaresh-singha.jpg',
-    quote: 'Every breakthrough has a long chapter no one talks about.',
-    bio: 'Kumaresh Singha is the founder of Hold Up, the presenting organisation behind THE FOUNDERS, an independent editorial platform and permanent archive documenting entrepreneurial journeys.',
-    themes: ['Editorial Independence', 'Long-Term Institution Building', 'Storytelling'],
-    milestones: [
-      { year: '2024', event: 'Founded Hold Up as an independent media and production studio.' },
-      { year: '2025', event: 'Launched The Business Desk to cover global business and markets.' },
-      { year: '2026', event: 'Established THE FOUNDERS as a permanent, searchable founder archive.' },
-    ],
-    writtenProfile: [
-      'Most public narratives around entrepreneurship focus on the outcome: the valuation, the launch day, or the headline. Yet the real decisions that shape a company happen quietly, long before anyone is watching.',
-      'Through Hold Up and THE FOUNDERS, Kumaresh set out to build a permanent record that treats founder journeys with documentary care rather than promotional hype.',
-    ],
-  },
-};
+> = {};
 
 export const dynamic = 'force-dynamic';
 

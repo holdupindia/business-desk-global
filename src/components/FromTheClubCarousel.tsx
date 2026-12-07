@@ -3,18 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-const CLUB_FOUNDERS = [
-  {
-    id: 'REC-001',
-    slug: 'kumaresh-singha',
-    name: 'Kumaresh Singha',
-    company: 'Founder, Hold Up',
-    image: '/images/founders/kumaresh-singha.jpg',
-    imgPosition: 'object-center scale-90 translate-x-5',
-    summary:
-      'Building an independent editorial archive for entrepreneurial journeys.',
-  },
-];
+const CLUB_FOUNDERS: Array<{
+  id: string;
+  slug: string;
+  name: string;
+  company: string;
+  image: string;
+  imgPosition: string;
+  summary: string;
+}> = [];
 
 export default function FromTheClubCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null);

@@ -3,21 +3,19 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-const SAMPLE_FOUNDERS = [
-  {
-    id: 'REC-001',
-    slug: 'kumaresh-singha',
-    name: 'Kumaresh Singha',
-    role: 'Founder',
-    company: 'Hold Up',
-    industry: 'Media & Publishing',
-    stage: 'Early Stage',
-    location: 'India',
-    image: '/images/founders/kumaresh-singha.jpg',
-    imgPosition: 'object-center scale-90 translate-x-5',
-    descriptor: 'Building an independent editorial archive for entrepreneurial journeys.',
-  },
-];
+const SAMPLE_FOUNDERS: Array<{
+  id: string;
+  slug: string;
+  name: string;
+  role: string;
+  company: string;
+  industry: string;
+  stage: string;
+  location: string;
+  image: string;
+  imgPosition: string;
+  descriptor: string;
+}> = [];
 
 export default function ArchivePage() {
   const [query, setQuery] = useState('');
