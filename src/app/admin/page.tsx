@@ -12,7 +12,6 @@ import {
   ArrowRight,
   TrendingUp,
 } from 'lucide-react';
-import AIExtendedAction from '@/components/AIExtendedAction';
 
 export default async function AdminDashboardOverview() {
   const session = await getSession();
@@ -82,7 +81,6 @@ export default async function AdminDashboardOverview() {
       </div>
 
       {/* Autonomous AI Editorial Agent Action Banner */}
-      <AIExtendedAction />
 
       {/* Editorial Statistic Counter Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
