@@ -338,6 +338,7 @@ export interface TrendingTopic {
 }
 
 export async function researchTrendingTopics(count = 6): Promise<TrendingTopic[]> {
+  throw new Error('AI features are currently disabled.');
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY is not configured.');
@@ -414,8 +415,8 @@ export async function runAIEditorialAgent(options: {
       .filter((url): url is string => Boolean(url))
   );
 
-  // 4. Try Live Gemini AI Editorial Generation with Google Search Grounding
-  const apiKey = process.env.GEMINI_API_KEY;
+  // 4. Live Gemini AI Editorial Generation disabled
+  const apiKey = undefined; // process.env.GEMINI_API_KEY;
   if (apiKey) {
     try {
       const ai = new GoogleGenAI({ apiKey });
