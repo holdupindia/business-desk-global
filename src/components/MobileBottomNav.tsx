@@ -25,6 +25,7 @@ export default function MobileBottomNav() {
 
   const [visible, setVisible] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
+  const [dragX, setDragX] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [optimisticIndex, setOptimisticIndex] = useState<number | null>(null);
 
@@ -99,14 +100,13 @@ export default function MobileBottomNav() {
       }
     }
 
-    if (dragState.current.moved && trackRef.current && pillRef.current) {
+    if (dragState.current.moved && trackRef.current) {
       const rect = trackRef.current.getBoundingClientRect();
       const rawX = e.clientX - rect.left - ITEM_WIDTH / 2;
       const clampedX = Math.max(0, Math.min(MAX_OFFSET, rawX));
       const nearestIdx = Math.round(clampedX / STEP);
 
-      // Continuously follow finger for fluid motion during drag
-      pillRef.current.style.transform = `translate3d(${clampedX}px, 0, 0) scale(1.12)`;
+      setDragX(clampedX);
 
       if (nearestIdx !== dragState.current.lastNearest) {
         dragState.current.lastNearest = nearestIdx;
@@ -130,20 +130,15 @@ export default function MobileBottomNav() {
     const targetIdx = dragState.current.lastNearest;
     if (dragState.current.moved && targetIdx !== null) {
       setOptimisticIndex(targetIdx);
-      if (pillRef.current) {
-        pillRef.current.style.transform = `translate3d(${targetIdx * STEP}px, 0, 0) scale(1)`;
-      }
       const target = NAV_ITEMS[targetIdx];
       if (target && target.href !== pathname) {
         router.push(target.href);
       }
-    } else if (pillRef.current) {
-      const snapIdx = optimisticIndex ?? (activeIndex >= 0 ? activeIndex : 0);
-      pillRef.current.style.transform = `translate3d(${snapIdx * STEP}px, 0, 0) scale(1)`;
     }
 
     dragState.current.moved = false;
     setIsDragging(false);
+    setDragX(null);
     setHoveredIndex(null);
   };
 
@@ -185,7 +180,10 @@ export default function MobileBottomNav() {
                 : 'transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]'
             } ${displayIndex === -1 && !isDragging ? 'opacity-0 scale-90' : 'opacity-100'}`}
             style={{
-              transform: `translate3d(${restX}px, 0, 0) scale(1)`,
+              transform:
+                isDragging && dragX !== null
+                  ? `translate3d(${dragX}px, 0, 0) scale(1.12)`
+                  : `translate3d(${restX}px, 0, 0) scale(1)`,
             }}
           />
 
