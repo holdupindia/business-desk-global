@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Anton, Source_Serif_4, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { getSiteSettings } from '@/lib/site-config';
+import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -115,6 +116,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
         {children}
+        <PWAInstallPrompt />
       </body>
     </html>
   );
