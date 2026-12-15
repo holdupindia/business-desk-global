@@ -338,7 +338,9 @@ export interface TrendingTopic {
 }
 
 export async function researchTrendingTopics(count = 6): Promise<TrendingTopic[]> {
-  throw new Error('AI features are currently disabled.');
+  if (true) {
+    throw new Error('AI features are currently disabled.');
+  }
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY is not configured.');
@@ -371,7 +373,7 @@ Return ONLY a valid JSON array of ${count} objects with these exact keys:
     throw new Error('Failed to parse trending topics from AI response.');
   }
 
-  const parsed = JSON.parse(jsonMatch[0]) as TrendingTopic[];
+  const parsed = JSON.parse(jsonMatch?.[0] ?? '[]') as TrendingTopic[];
   return parsed
     .slice(0, count)
     .sort((a, b) => (b.trendScore || 0) - (a.trendScore || 0));
