@@ -26,6 +26,11 @@ export default function MobileBottomNav() {
   const [visible, setVisible] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [optimisticIndex, setOptimisticIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    setOptimisticIndex(null);
+  }, [pathname]);
 
   const dragState = useRef<{
     active: boolean;
@@ -124,10 +129,17 @@ export default function MobileBottomNav() {
 
     const targetIdx = dragState.current.lastNearest;
     if (dragState.current.moved && targetIdx !== null) {
+      setOptimisticIndex(targetIdx);
+      if (pillRef.current) {
+        pillRef.current.style.transform = `translate3d(${targetIdx * STEP}px, 0, 0) scale(1)`;
+      }
       const target = NAV_ITEMS[targetIdx];
       if (target && target.href !== pathname) {
         router.push(target.href);
       }
+    } else if (pillRef.current) {
+      const snapIdx = optimisticIndex ?? (activeIndex >= 0 ? activeIndex : 0);
+      pillRef.current.style.transform = `translate3d(${snapIdx * STEP}px, 0, 0) scale(1)`;
     }
 
     dragState.current.moved = false;
@@ -135,8 +147,13 @@ export default function MobileBottomNav() {
     setHoveredIndex(null);
   };
 
-  const displayIndex = isDragging && hoveredIndex !== null ? hoveredIndex : activeIndex;
-  const restX = Math.max(0, activeIndex) * STEP;
+  const displayIndex =
+    isDragging && hoveredIndex !== null
+      ? hoveredIndex
+      : optimisticIndex !== null
+        ? optimisticIndex
+        : activeIndex;
+  const restX = Math.max(0, displayIndex) * STEP;
 
   return (
     <nav
@@ -180,11 +197,16 @@ export default function MobileBottomNav() {
               <Link
                 key={item.label}
                 href={item.href}
+                prefetch={true}
                 aria-label={item.label}
                 title={item.label}
                 draggable={false}
                 onClick={(e) => {
-                  if (dragState.current.moved) e.preventDefault();
+                  if (dragState.current.moved) {
+                    e.preventDefault();
+                    return;
+                  }
+                  setOptimisticIndex(idx);
                 }}
                 className={`relative z-10 touch-none flex items-center justify-center w-14 h-11 rounded-full transition-colors duration-200 ${
                   isActive
