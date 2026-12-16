@@ -80,7 +80,6 @@ export default function HeroCarousel({ stories }: { stories: HeroStory[] }) {
           <span className="px-3 py-1 rounded-full bg-[#800974] text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
             {activeStory.category.name}
           </span>
-          <span className="text-neutral-300 text-xs font-medium">Featured</span>
         </div>
 
         <Link href={`/news/${activeStory.slug}`} className="block">
