@@ -24,16 +24,17 @@ export default async function HomePage() {
       prisma.article.findMany({
         where: {
           status: 'PUBLISHED',
-          isFeatured: true,
+          OR: [{ isLeadStory: true }, { isFeatured: true }],
         },
         take: 5,
-        orderBy: { publishedAt: 'desc' },
+        orderBy: [{ isLeadStory: 'desc' }, { publishedAt: 'desc' }],
         include: { category: true },
       }),
       prisma.article.findMany({
         where: {
           status: 'PUBLISHED',
           isFeatured: false,
+          isLeadStory: false,
         },
         take: 17,
         orderBy: { publishedAt: 'desc' },
