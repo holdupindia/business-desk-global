@@ -84,7 +84,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         summary: summary ?? existing.summary,
         contentHtml: contentHtml ?? existing.contentHtml,
         categoryId: categoryId ?? existing.categoryId,
-        regionId: regionId !== undefined ? regionId : existing.regionId,
+        regionId: regionId !== undefined ? (regionId || null) : existing.regionId,
         featuredImage: featuredImage !== undefined ? featuredImage : existing.featuredImage,
         imageCaption: imageCaption !== undefined ? imageCaption : existing.imageCaption,
         imageCredit: imageCredit !== undefined ? imageCredit : existing.imageCredit,
