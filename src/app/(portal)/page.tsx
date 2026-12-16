@@ -47,8 +47,8 @@ export default async function HomePage() {
     console.warn('Database not connected during static generation, dynamic fallback active.');
   }
 
-  const carouselStories = topStories.slice(0, 5);
-  const gridTopStories = topStories.slice(5);
+  const carouselStories = topStories.slice(0, 4);
+  const gridTopStories = topStories.slice(4);
 
   // Quick category shortcuts for mobile view
   const mobileShortcuts = [
