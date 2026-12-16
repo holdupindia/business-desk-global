@@ -72,10 +72,12 @@ export default function CoverImageUploader({
       formData.append('file', originalFile);
 
       if (completedCrop && imgRef.current) {
-        formData.append('cropX', completedCrop.x.toString());
-        formData.append('cropY', completedCrop.y.toString());
-        formData.append('cropWidth', completedCrop.width.toString());
-        formData.append('cropHeight', completedCrop.height.toString());
+        const scaleX = imgRef.current.naturalWidth / imgRef.current.width;
+        const scaleY = imgRef.current.naturalHeight / imgRef.current.height;
+        formData.append('cropX', Math.round(completedCrop.x * scaleX).toString());
+        formData.append('cropY', Math.round(completedCrop.y * scaleY).toString());
+        formData.append('cropWidth', Math.round(completedCrop.width * scaleX).toString());
+        formData.append('cropHeight', Math.round(completedCrop.height * scaleY).toString());
         formData.append('naturalWidth', imgRef.current.naturalWidth.toString());
         formData.append('naturalHeight', imgRef.current.naturalHeight.toString());
       }
