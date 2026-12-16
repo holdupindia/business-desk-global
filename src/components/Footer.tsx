@@ -39,23 +39,12 @@ export default async function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
           {/* Brand Col */}
           <div className="md:col-span-4 space-y-4">
-            <div className="flex flex-col leading-none">
-              <span className="font-anton text-2xl sm:text-3xl tracking-tight text-white uppercase leading-[0.9]">
-                Business Desk
+            <div className="flex items-baseline gap-1 leading-none">
+              <span className="font-serif font-bold text-2xl sm:text-3xl tracking-tight text-white">
+                Business Desk{' '}
+                <span className="text-[#a825b4]">Global</span>
               </span>
-              <div className="flex items-center leading-none mt-1 sm:mt-1.5">
-                <span className="font-anton text-lg sm:text-2xl tracking-tight text-[#a825b4] uppercase leading-[0.9]">
-                  Global
-                </span>
-                <svg
-                  className="h-4 sm:h-5 w-auto text-[#a825b4] inline-block ml-0.5 -translate-y-px animate-cursor-blink"
-                  viewBox="0 0 24 36"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <polygon points="10,2 22,2 14,34 2,34" />
-                </svg>
-              </div>
+              <span className="w-2 h-2 rounded-full bg-[#a825b4] animate-cursor-blink shrink-0" />
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 max-w-sm leading-relaxed">
               Global business intelligence, financial market indices, technology innovation, and macroeconomic strategy reported across international financial centers.
