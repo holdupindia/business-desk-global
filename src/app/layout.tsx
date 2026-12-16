@@ -3,6 +3,8 @@ import { Inter, Anton, Source_Serif_4, Playfair_Display } from 'next/font/google
 import './globals.css';
 import { getSiteSettings } from '@/lib/site-config';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
+import NavigationProgress from '@/components/NavigationProgress';
+import { Suspense } from 'react';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -115,6 +117,9 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
         {children}
         <PWAInstallPrompt />
       </body>
